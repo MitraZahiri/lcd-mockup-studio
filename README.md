@@ -84,7 +84,7 @@ If the tool saved you time, a ⭐ helps other makers find it.
 
 ## Author
 
-**Mitra Zahiri** · [GitHub](https://github.com/MitraZahiri) · [LinkedIn](https://www.linkedin.com/in/mitra-zahiri) · [Behance](https://www.behance.net/mitrazahiri98)
+**Mitra Zahiri** · [GitHub](https://github.com/MitraZahiri) · [LinkedIn](https://www.linkedin.com/in/mitra-zahiri) · [Behance](https://www.behance.net/mitrazahiri98/projects)
 
 ## License
 
