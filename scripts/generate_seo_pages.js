@@ -3,13 +3,27 @@
 //
 //   node scripts/generate_seo_pages.js
 
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PAGES, SITE_URL } from './seo-pages.data.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TOOLS_DIR = join(ROOT, 'tools')
+
+// The analytics codes live only in index.html; the landing pages reuse them.
+const INDEX_HTML = readFileSync(join(ROOT, 'index.html'), 'utf8')
+function analyticsCode(key) {
+  const match = INDEX_HTML.match(new RegExp(`^\\s*${key}: '([\\w.-]*)'`, 'm'))
+  if (!match) throw new Error(`${key} not found in index.html`)
+  return match[1]
+}
+const ANALYTICS_CONFIG = JSON.stringify({
+  gaMeasurementId: analyticsCode('gaMeasurementId'),
+  goatCounterCode: analyticsCode('goatCounterCode'),
+  debug: false,
+})
+
 const TODAY = new Date().toISOString().slice(0, 10)
 
 const UI = {
@@ -242,7 +256,7 @@ ${hreflang}
     <meta name="twitter:description" content="${esc(description)}" />
     <meta name="twitter:image" content="${SITE_URL}og-image.png" />
     <script>
-      window.LCD_ANALYTICS_CONFIG = { gaMeasurementId: '', goatCounterCode: '', debug: false };
+      window.LCD_ANALYTICS_CONFIG = ${ANALYTICS_CONFIG};
     </script>
     <script type="application/ld+json">${JSON.stringify(ld)}</script>
   </head>

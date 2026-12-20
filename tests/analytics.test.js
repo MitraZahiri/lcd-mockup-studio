@@ -118,3 +118,34 @@ test('trackPageView and trackEvent call window.gtag and window.goatcounter when 
   delete globalThis.window
   delete globalThis.document
 })
+
+test('hits made before GoatCounter loads are sent on load, without shared project data', () => {
+  const goatCalls = []
+  const scripts = []
+  globalThis.window = {
+    location: { pathname: '/lcd-mockup-studio/', hash: '#p=SECRETPROJECT' },
+  }
+  globalThis.document = {
+    title: 'Studio',
+    head: { appendChild: (el) => scripts.push(el) },
+    querySelector: () => null,
+    createElement: () => ({ setAttribute() {} }),
+  }
+
+  try {
+    initAnalytics({ goatCounterCode: 'mock-user' })
+    trackPageView()
+    trackEvent('early_event')
+
+    const goatScript = scripts.find((s) => s.src.includes('gc.zgo.at'))
+    assert.ok(goatScript)
+
+    window.goatcounter = { count: (data) => goatCalls.push(data) }
+    goatScript.onload()
+
+    assert.deepEqual(goatCalls.map((c) => c.path), ['/lcd-mockup-studio/', 'event/early_event'])
+  } finally {
+    delete globalThis.window
+    delete globalThis.document
+  }
+})

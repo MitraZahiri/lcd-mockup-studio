@@ -15,6 +15,8 @@ let activeConfig = {
 
 let initialized = false
 let queuedEvents = []
+// Hits made while count.js is still downloading; null when nothing is loading.
+let pendingGoatHits = null
 
 /**
  * Validates Google Analytics Measurement ID (format: G-XXXXXXXXXX)
@@ -124,6 +126,15 @@ function loadGoatCounter(code) {
 
   script.setAttribute('data-goatcounter', endpoint)
   script.setAttribute('data-goatcounter-settings', '{"no_onload": true}')
+  pendingGoatHits = []
+  script.onload = () => {
+    const hits = pendingGoatHits || []
+    pendingGoatHits = null
+    hits.forEach(sendGoatHit)
+  }
+  script.onerror = () => {
+    pendingGoatHits = null // blocked or offline
+  }
   if (document.head && typeof document.head.appendChild === 'function') {
     document.head.appendChild(script)
   }
@@ -134,10 +145,23 @@ function loadGoatCounter(code) {
 }
 
 /**
- * Track a page view
+ * Send a hit to GoatCounter, or hold it until count.js has loaded
+ */
+function sendGoatHit(hit) {
+  if (typeof window === 'undefined') return
+  if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+    window.goatcounter.count(hit)
+  } else if (pendingGoatHits) {
+    pendingGoatHits.push(hit)
+  }
+}
+
+/**
+ * Track a page view.
+ * The URL hash is left out on purpose: share links keep the whole project in it.
  */
 export function trackPageView(path = '', title = '') {
-  const currentPath = path || (typeof window !== 'undefined' ? window.location.pathname + window.location.hash : '/')
+  const currentPath = path || (typeof window !== 'undefined' ? window.location.pathname : '/')
   const currentTitle = title || (typeof document !== 'undefined' ? document.title : 'LCD Mockup Studio')
 
   if (!initialized && typeof window !== 'undefined') {
@@ -158,13 +182,7 @@ export function trackPageView(path = '', title = '') {
   }
 
   // GoatCounter
-  if (typeof window !== 'undefined' && window.goatcounter && typeof window.goatcounter.count === 'function') {
-    window.goatcounter.count({
-      path: currentPath,
-      title: currentTitle,
-      event: false,
-    })
-  }
+  sendGoatHit({ path: currentPath, title: currentTitle, event: false })
 }
 
 /**
@@ -189,14 +207,8 @@ export function trackEvent(name, params = {}) {
   }
 
   // GoatCounter custom event support
-  if (typeof window !== 'undefined' && window.goatcounter && typeof window.goatcounter.count === 'function') {
-    const paramStr = Object.keys(params).length > 0 ? ` (${JSON.stringify(params)})` : ''
-    window.goatcounter.count({
-      path: `event/${name}`,
-      title: `${name}${paramStr}`,
-      event: true,
-    })
-  }
+  const paramStr = Object.keys(params).length > 0 ? ` (${JSON.stringify(params)})` : ''
+  sendGoatHit({ path: `event/${name}`, title: `${name}${paramStr}`, event: true })
 }
 
 /**

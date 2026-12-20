@@ -2207,7 +2207,7 @@ function insertImageElementFromFile(file) {
         naturalWidth,
         naturalHeight,
       })
-      trackEvent('image_upload', { name: cleanName, width: naturalWidth, height: naturalHeight })
+      trackEvent('image_upload', { width: naturalWidth, height: naturalHeight })
       showToast(`✨ Added "${cleanName}" (${element.width}×${element.height}px) to canvas!`, 'info')
     }
     img.src = dataUrl
