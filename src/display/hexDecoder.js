@@ -1155,6 +1155,7 @@ export function initHexDecoder(state, options = {}) {
   let activePaintVal = 1
   let isInternalSync = false
   let lineStart = null
+  let lastPaint = null // previous point of the current freehand stroke
   let rectStart = null
   let hoverX = null
   let hoverY = null
@@ -1234,6 +1235,7 @@ export function initHexDecoder(state, options = {}) {
   function syncCanvasToCode() {
     currentBytes = encodePixelsToBytes(pixels, currentWidth, currentHeight, formatSelect.value)
 
+    const scrollTop = inputArea.scrollTop // setting value can jump the view
     isInternalSync = true
     inputArea.value = formatBytesIntoSource(
       inputArea.value,
@@ -1243,6 +1245,7 @@ export function initHexDecoder(state, options = {}) {
       formatSelect.value,
       detectedVarName
     )
+    inputArea.scrollTop = scrollTop
     isInternalSync = false
 
     updateBadges()
@@ -1379,6 +1382,7 @@ export function initHexDecoder(state, options = {}) {
     if (!inBounds(x, y)) return
 
     pushUndo()
+    lastPaint = [x, y]
 
     const isRightClick = e.button === 2
     const effectiveTool = isRightClick
@@ -1422,11 +1426,11 @@ export function initHexDecoder(state, options = {}) {
       ? (currentTool === 'draw' ? 'erase' : 'draw')
       : currentTool
 
-    if (effectiveTool === 'draw') {
-      pixels[y * currentWidth + x] = activePaintVal
-      syncCanvasToCode()
-    } else if (effectiveTool === 'erase') {
-      pixels[y * currentWidth + x] = 0
+    if (effectiveTool === 'draw' || effectiveTool === 'erase') {
+      // Join to the previous point so fast strokes leave no gaps.
+      const [px, py] = lastPaint || [x, y]
+      drawLinePixels(pixels, currentWidth, currentHeight, px, py, x, y, effectiveTool === 'draw' ? activePaintVal : 0)
+      lastPaint = [x, y]
       syncCanvasToCode()
     } else if (effectiveTool === 'line' && lineStart) {
       const tempBuf = pixels.slice()

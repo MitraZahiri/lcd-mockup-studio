@@ -1553,11 +1553,11 @@ document.querySelector('#app').innerHTML = `
             <!-- BITMAP PIXEL EDITING TOOLBAR (KasperCalc Inspired) -->
             <div class="hex-canvas-toolbar">
               <div class="hex-tool-btn-group" id="hex-tools-group">
-                <button type="button" class="hex-tool-btn active" data-tool="draw" id="hex-tool-draw" title="Draw Pixel [D] (Tıkla/Sürükle: pikselleri değiştir, Sağ tık: sil)">✏️ Draw</button>
-                <button type="button" class="hex-tool-btn" data-tool="erase" id="hex-tool-erase" title="Erase Pixel [E] (Sol tık/sürükle: pikselleri sıfırla)">🧹 Erase</button>
-                <button type="button" class="hex-tool-btn" data-tool="fill" id="hex-tool-fill" title="Flood Fill [F] (Bölgeyi doldur)">🪣 Fill</button>
-                <button type="button" class="hex-tool-btn" data-tool="line" id="hex-tool-line" title="Line Tool [L] (Düz çizgi çiz)">📏 Line</button>
-                <button type="button" class="hex-tool-btn" data-tool="rect" id="hex-tool-rect" title="Rectangle Tool [R] (Kutu çerçeve çiz)">⬜ Rect</button>
+                <button type="button" class="hex-tool-btn active" data-tool="draw" id="hex-tool-draw" title="Draw Pixel [D] (click or drag to change pixels, right-click to erase)">✏️ Draw</button>
+                <button type="button" class="hex-tool-btn" data-tool="erase" id="hex-tool-erase" title="Erase Pixel [E] (click or drag to clear pixels)">🧹 Erase</button>
+                <button type="button" class="hex-tool-btn" data-tool="fill" id="hex-tool-fill" title="Flood Fill [F] (fill an area)">🪣 Fill</button>
+                <button type="button" class="hex-tool-btn" data-tool="line" id="hex-tool-line" title="Line Tool [L] (draw a straight line)">📏 Line</button>
+                <button type="button" class="hex-tool-btn" data-tool="rect" id="hex-tool-rect" title="Rectangle Tool [R] (draw a box outline)">⬜ Rect</button>
               </div>
 
               <div class="hex-toolbar-separator"></div>
@@ -1593,7 +1593,7 @@ document.querySelector('#app').innerHTML = `
             </div>
 
             <div class="hex-quick-tip">
-              💡 <b>Hızlı İpucu:</b> Ekrana doğrudan tıklayarak veya sürükleyerek pikselleri anında değiştirin (C/Hex kodu senkronize güncellenir). Tek tıkla 0/1 geçişi yapabilir, daha geniş ve rahat çizim için Zoom'u <b>4×</b>, <b>6×</b> veya <b>8×</b> seçebilirsiniz.
+              💡 <b>Tip:</b> Click or drag on the screen to change pixels; the C/hex code updates as you draw. One click toggles a pixel between 0 and 1. For more room, set Zoom to <b>4×</b>, <b>6×</b> or <b>8×</b>.
             </div>
 
             <div class="hex-appearance-bar">
