@@ -68,32 +68,22 @@ Here are pre-written, tested marketing posts tailored for maker and firmware dev
 ### 🔴 Post 1: Reddit `r/arduino` and `r/esp32`
 **Target Subreddits:** [r/arduino](https://reddit.com/r/arduino), [r/esp32](https://reddit.com/r/esp32), [r/diyelectronics](https://reddit.com/r/diyelectronics), [r/microcontrollers](https://reddit.com/r/microcontrollers)  
 **Title:**  
-> I built a free web tool to design OLED/LCD screens, convert logos to 1-bit C arrays, and reverse-engineer hex bitmaps (with a live pixel editor)
+> I made a free browser tool that turns images into C arrays for OLED/LCD screens, and C arrays back into images
 
 **Body:**  
 ```markdown
-Hey everyone! 👋
+I made a free, open-source tool for small displays like the SSD1306 and Nokia 5110. It runs in the browser, with nothing to install and no account.
 
-Whenever I work on SSD1306 OLEDs or Nokia 5110 displays on Arduino and ESP32, two things always annoyed me:
-1. Converting logos and photos into 1-bit bitmaps with old tools like image2cpp or desktop GIMP scripts felt slow and clunky.
-2. If I found an existing C array with hex bytes (`0x00, 0x3C, 0x42...`) in an open-source repo, there was no easy way to see what the image looked like without flashing it to a real board.
+- **Image to C array:** drop in a logo or photo, pick a dithering style, and copy the code for Adafruit_GFX, U8g2, XBM or MicroPython.
+- **C array to image:** paste an existing `{ 0x00, 0xFF, ... }` array and see what it looks like without flashing a board.
+- **Pixel editor:** draw on the preview and the code updates. Edit the code and the preview updates.
 
-So I built **LCD Mockup Studio** — a 100% free, zero-install, browser-based studio for embedded display graphics.
+Try it: https://mitrazahiri.github.io/lcd-mockup-studio/
+Source (MIT): https://github.com/MitraZahiri/lcd-mockup-studio
 
-🔗 **Live Tool:** https://mitrazahiri.github.io/lcd-mockup-studio/
-⭐ **GitHub (Open Source):** https://github.com/MitraZahiri/lcd-mockup-studio
+Your images and code stay in your browser. The site only keeps anonymous visit and button-click counts, without cookies.
 
-### What you can do with it:
-- 🎨 **Image to C Code Converter:** Upload any photo or logo, tweak brightness/contrast, and apply high-contrast 1-bit dithering (Floyd-Steinberg, Atkinson, Bayer, or Telegraphic scanlines).
-- 🔄 **Hex to Image Decoder:** Paste raw C hex arrays, XBM bitmaps, or hexdumps, and it immediately renders the image at your display resolution (128x64, 128x32, 96x64, etc.).
-- ✏️ **Interactive Pixel Editor (KasperCalc style):** Click or draw on individual pixels, and the C code updates in real-time. Or edit the hex code and watch the screen update live!
-- 💾 **1-Click Export:** Produces clean, production-ready code for **Adafruit_GFX**, **U8g2** (page mode vertical bytes), **XBM**, and **MicroPython framebuf**.
-- 📐 **Vector Display Mockups:** Build complete menus, gauges, battery indicators, and status icons with font OCR.
-- 🔗 **Lossless Permalinks:** Share your exact screen layout with 1-click URL sharing.
-
-Runs entirely client-side in your browser — zero tracking of your graphics, no account needed.
-
-Would love to hear your feedback and feature requests for your microcontroller projects!
+I'd love feedback: if you try it with one of your own images, where do you get stuck? And which display or format is missing?
 ```
 
 ---
