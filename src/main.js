@@ -817,12 +817,6 @@ document.querySelector('#app').innerHTML = `
 
       </div>
 
-
-      <div class="workspace-hint">
-        Reference stays on the left.
-        This canvas contains only editable elements.
-      </div>
-
     </main>
 
 

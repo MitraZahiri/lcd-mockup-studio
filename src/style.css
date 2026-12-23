@@ -187,6 +187,35 @@ button {
   letter-spacing: 1.2px;
 }
 
+.properties-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #7f8995;
+  font-size: 12px;
+}
+
+.properties-empty[hidden] {
+  display: none;
+}
+
+.properties-empty strong {
+  color: #c9d1d9;
+  font-size: 13px;
+}
+
+.document-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  color: #7f8995;
+  font-size: 11px;
+}
+
+.document-summary strong {
+  color: #c9d1d9;
+}
+
 .panel-header {
   display: flex;
   align-items: center;
@@ -195,13 +224,6 @@ button {
 
 .panel-header .panel-title {
   margin: 0;
-}
-
-.small-button {
-  padding: 2px 7px;
-
-  background: #252b32;
-  border: 1px solid #333b45;
 }
 
 
@@ -273,10 +295,6 @@ button {
 .layer-item.active {
   background: #26332a;
   color: #b8efbd;
-}
-
-.visibility {
-  color: #77818c;
 }
 
 .layers-empty {
@@ -394,43 +412,6 @@ button {
   background: #18211b;
 
   border: 1px solid #303d33;
-}
-
-.canvas-placeholder {
-  text-align: center;
-  pointer-events: none;
-}
-
-.placeholder-title {
-  color: #a8d9a8;
-
-  font-family: "Courier New", monospace;
-
-  font-size: 25px;
-  font-weight: 700;
-
-  letter-spacing: 2px;
-}
-
-.placeholder-subtitle {
-  margin-top: 9px;
-
-  color: #4f6854;
-
-  font-size: 10px;
-}
-
-.resolution-label {
-  position: absolute;
-
-  left: 50%;
-  bottom: -28px;
-
-  transform: translateX(-50%);
-
-  color: #59636e;
-
-  font-size: 10px;
 }
 
 
@@ -603,33 +584,8 @@ button {
 
 /* REFERENCE IMAGE */
 
-.reference-image {
-  position: absolute;
-
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: fill;
-
-  pointer-events: none;
-
-  user-select: none;
-
-  z-index: 0;
-}
-
 .canvas-element {
   z-index: 2;
-}
-
-.reference-controls {
-  margin-top: 12px;
-
-  padding-top: 12px;
-
-  border-top: 1px solid #303740;
 }
 
 .reference-upload-row {
@@ -718,28 +674,6 @@ button {
   display: none !important;
 }
 
-.reference-controls input[type="range"] {
-  width: 100%;
-}
-
-.reference-toggle {
-  display: flex;
-
-  align-items: center;
-
-  gap: 7px;
-
-  margin-bottom: 12px;
-
-  color: #9aa4ae;
-
-  font-size: 11px;
-}
-
-.reference-controls .wide-button {
-  margin-top: 7px;
-}
-
 .danger-button {
   color: #df9999;
 }
@@ -749,25 +683,6 @@ button {
 }
 
 /* IMAGE ANALYSIS */
-
-.analysis-section {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid #303740;
-}
-
-.analysis-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-
-  margin-bottom: 8px;
-
-  color: #aab4be;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-}
 
 .beta-badge {
   padding: 3px 6px;
@@ -784,38 +699,6 @@ button {
 .analyze-button {
   border-color: #42664a;
   color: #9be7a6;
-}
-
-.analysis-result {
-  margin-top: 10px;
-}
-
-.analysis-loading {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-
-  padding: 10px;
-
-  border: 1px solid #303a34;
-  border-radius: 6px;
-
-  background: #111713;
-}
-
-.analysis-loading strong {
-  color: #a8d9a8;
-  font-size: 11px;
-}
-
-.analysis-loading span {
-  color: #8b9690;
-  font-size: 10px;
-}
-
-.analysis-loading small {
-  color: #626d67;
-  font-size: 9px;
 }
 
 
@@ -1899,20 +1782,6 @@ kbd {
 /* ==========================================================================
    HEX TO IMAGE DECODER MODAL & UI
    ========================================================================== */
-.hex-decoder-button {
-  border-color: #238636;
-  color: #4ade80;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-}
-
-.hex-decoder-button:hover {
-  background: #12281a;
-  border-color: #4ade80;
-  color: #86efac;
-}
 
 .hex-modal-dialog {
   max-width: 1400px;
@@ -2181,12 +2050,6 @@ kbd {
   border: 1px solid #2a342d;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
   cursor: crosshair;
-}
-
-.hex-preview-canvas.with-pixel-grid {
-  background-size: 4px 4px;
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
 }
 
 .hex-pixel-info {
