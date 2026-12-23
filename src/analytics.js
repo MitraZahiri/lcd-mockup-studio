@@ -1,5 +1,5 @@
 /**
- * LCD Mockup Studio — Private Owner Analytics Module
+ * OLED2C — Private Owner Analytics Module
  * 
  * Supports Google Analytics 4 (GA4) and GoatCounter.
  * All visitor data & metrics are strictly private to the owner's dashboard:
@@ -162,7 +162,7 @@ function sendGoatHit(hit) {
  */
 export function trackPageView(path = '', title = '') {
   const currentPath = path || (typeof window !== 'undefined' ? window.location.pathname : '/')
-  const currentTitle = title || (typeof document !== 'undefined' ? document.title : 'LCD Mockup Studio')
+  const currentTitle = title || (typeof document !== 'undefined' ? document.title : 'OLED2C')
 
   if (!initialized && typeof window !== 'undefined') {
     queuedEvents.push({ type: 'pageview', path: currentPath, title: currentTitle })

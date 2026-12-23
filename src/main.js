@@ -85,10 +85,10 @@ document.querySelector('#app').innerHTML = `
     <header class="topbar">
 
       <div class="brand">
-        <div class="brand-icon">L</div>
+        <div class="brand-icon">2C</div>
 
         <div class="brand-copy">
-          <strong>LCD Mockup Studio</strong>
+          <strong>OLED2C</strong>
           <span id="project-title">Untitled Project</span>
         </div>
       </div>

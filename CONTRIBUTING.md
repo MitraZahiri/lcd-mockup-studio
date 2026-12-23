@@ -1,6 +1,6 @@
-# Contributing to LCD Mockup Studio
+# Contributing to OLED2C
 
-Thank you for your interest in contributing to **LCD Mockup Studio**! We welcome community contributions, bug reports, feature requests, and pull requests.
+Thank you for your interest in contributing to **OLED2C**! We welcome community contributions, bug reports, feature requests, and pull requests.
 
 ## 🚀 Quickstart Development Setup
 

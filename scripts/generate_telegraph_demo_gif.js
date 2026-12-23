@@ -330,7 +330,7 @@ function renderStudioTelegraphScene({
   // Brand icon + text
   cv.fillRect(10, 8, 20, 20, 10) // bright green icon
   cv.drawText('L', 17, 13, 0, 2)
-  cv.drawText('LCD Mockup Studio', 38, 12, 7)
+  cv.drawText('OLED2C', 38, 12, 7)
   cv.drawText('v2.5 Wirephoto', 158, 13, 5)
 
   // Top action buttons

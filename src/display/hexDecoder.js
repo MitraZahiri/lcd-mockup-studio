@@ -1,5 +1,5 @@
 /**
- * LCD Mockup Studio — Hex Code to Image Decoder & Interactive Pixel Editor
+ * OLED2C — Hex Code to Image Decoder & Interactive Pixel Editor
  * Full two-way synchronization between screen preview and C/Hex source code.
  * Inspired by KasperCalc Bitmap Editor & hardware maker workflows.
  */

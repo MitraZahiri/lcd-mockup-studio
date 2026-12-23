@@ -1,4 +1,4 @@
-# LCD Mockup Studio — Full Feature Reference
+# OLED2C — Full Feature Reference
 
 [← Back to README](../README.md) · [Open the app](https://mitrazahiri.github.io/lcd-mockup-studio/)
 

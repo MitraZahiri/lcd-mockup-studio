@@ -137,7 +137,7 @@ static const unsigned char logo_bits[] PROGMEM = {
     ],
     faq: [
       { q: 'How do I find the width and height of a C bitmap array?', a: 'Look for #define …_WIDTH / …_HEIGHT macros or the drawBitmap() call that uses the array. If there are none, divide the byte count: for 1-bit horizontal data, bytes = ceil(width/8) × height. The auto-detect button tries common display sizes for you.' },
-      { q: 'Can I edit the image and get a new C array back?', a: 'Yes. Click "Open in full editor" to load the array into LCD Mockup Studio, draw or erase pixels, and the C code updates live in the same format.' },
+      { q: 'Can I edit the image and get a new C array back?', a: 'Yes. Click "Open in full editor" to load the array into OLED2C, draw or erase pixels, and the C code updates live in the same format.' },
       { q: 'Does it work with STM32, ESP-IDF or plain C projects?', a: 'Yes. The parser only looks for the byte values, so the platform does not matter.' },
     ],
   },
@@ -217,7 +217,7 @@ ${SIZE_TABLE}`,
       { q: 'How big will my C array be?', a: 'For 1-bit output it is ceil(width / 8) × height bytes, e.g. 1024 bytes for 128 × 64. That fits easily in the flash of an Arduino Uno (32 KB) when stored with PROGMEM.' },
       { q: 'Why is my image inverted on the display?', a: 'Some libraries draw the 1-bits in the background color. Tick "Invert" or swap the color argument in drawBitmap().' },
       { q: 'Does the image get uploaded anywhere?', a: 'No. Conversion runs locally in your browser with the Canvas API.' },
-      { q: 'Can I convert many frames for an animation?', a: 'Convert each frame here, or use the full LCD Mockup Studio editor for multi-layer screens and animated GIF export.' },
+      { q: 'Can I convert many frames for an animation?', a: 'Convert each frame here, or use the full OLED2C editor for multi-layer screens and animated GIF export.' },
     ],
   },
   {
@@ -403,15 +403,15 @@ void drawBitmap(int16_t x, int16_t y,
     lang: 'en',
     tool: 'image',
     title: 'image2cpp Alternative — Modern Image to C Array & Hex Editor',
-    description: 'Looking for an image2cpp or LCD Assistant alternative? LCD Mockup Studio converts images to C arrays, decodes hex back to images, and adds a pixel editor, dithering and UI mockups. Free and open source.',
+    description: 'Looking for an image2cpp or LCD Assistant alternative? OLED2C converts images to C arrays, decodes hex back to images, and adds a pixel editor, dithering and UI mockups. Free and open source.',
     h1: 'A Modern image2cpp & LCD Assistant Alternative',
     navLabel: 'image2cpp Alternative',
-    lead: 'image2cpp and LCD Assistant are classics. LCD Mockup Studio does the same job, works in both directions (image → code and code → image) and lets you edit the result.',
+    lead: 'image2cpp and LCD Assistant are classics. OLED2C does the same job, works in both directions (image → code and code → image) and lets you edit the result.',
     sections: [
       {
         h2: 'Feature comparison',
         html: `<table>
-  <thead><tr><th>Feature</th><th>LCD Mockup Studio</th><th>image2cpp</th><th>LCD Assistant</th></tr></thead>
+  <thead><tr><th>Feature</th><th>OLED2C</th><th>image2cpp</th><th>LCD Assistant</th></tr></thead>
   <tbody>
     <tr><td>Runs in the browser, no install</td><td>✅</td><td>✅</td><td>❌ Windows only</td></tr>
     <tr><td>Image → C array</td><td>✅</td><td>✅</td><td>✅</td></tr>
@@ -430,7 +430,7 @@ void drawBitmap(int16_t x, int16_t y,
       },
     ],
     faq: [
-      { q: 'Is LCD Mockup Studio free?', a: 'Yes, it is free and MIT-licensed. The source is on GitHub.' },
+      { q: 'Is OLED2C free?', a: 'Yes, it is free and MIT-licensed. The source is on GitHub.' },
       { q: 'Will my existing image2cpp arrays work?', a: 'Yes. Paste them into the hex to image tool to view or edit them; the byte formats are identical.' },
     ],
   },

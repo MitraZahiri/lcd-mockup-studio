@@ -1,4 +1,4 @@
-# 🚀 LCD Mockup Studio — Private Analytics & Growth Promotion Kit
+# 🚀 OLED2C — Private Analytics & Growth Promotion Kit
 
 This kit is designed exclusively for **Mitra Zahiri** (Project Owner) to:
 1. **Privately track visitors & usage** (Only you have access to the dashboard).
@@ -13,7 +13,7 @@ Visitors cannot view any metrics or dashboards. Only you can log in to view traf
 
 ### Option A: Google Analytics 4 (Recommended)
 1. Go to [analytics.google.com](https://analytics.google.com) and sign in with your Google account.
-2. Click **Admin** (gear icon at bottom left) ➔ **Create Property** ➔ Enter `LCD Mockup Studio`.
+2. Click **Admin** (gear icon at bottom left) ➔ **Create Property** ➔ Enter `OLED2C`.
 3. Choose **Web** as the platform ➔ Enter URL: `https://mitrazahiri.github.io/lcd-mockup-studio/`.
 4. Copy your **Measurement ID** (it starts with `G-`, e.g. `G-ABC123XYZ`).
 5. Open `index.html` and paste your ID into `gaMeasurementId`:
@@ -91,11 +91,11 @@ I'd love feedback: if you try it with one of your own images, where do you get s
 ### 🟠 Post 2: Hacker News (Show HN)
 **Target:** [news.ycombinator.com](https://news.ycombinator.com/submit)  
 **Title:**  
-> Show HN: LCD Mockup Studio – In-browser LCD/OLED designer & C bitmap hex editor
+> Show HN: OLED2C – In-browser LCD/OLED designer & C bitmap hex editor
 
 **Body:**  
 ```markdown
-Hi HN! I built LCD Mockup Studio, an open-source web application for firmware engineers, retro computing enthusiasts, and embedded makers.
+Hi HN! I built OLED2C, an open-source web application for firmware engineers, retro computing enthusiasts, and embedded makers.
 
 URL: https://mitrazahiri.github.io/lcd-mockup-studio/
 GitHub: https://github.com/MitraZahiri/lcd-mockup-studio
@@ -123,7 +123,7 @@ Looking forward to your comments and feedback!
 - [EEVblog ➔ Microcontrollers & FPGA](https://www.eevblog.com/forum/microcontrollers/)
 
 **Title:**  
-> [Web Tool] LCD Mockup Studio — Free in-browser OLED/LCD UI designer and C bitmap editor
+> [Web Tool] OLED2C — Free in-browser OLED/LCD UI designer and C bitmap editor
 
 **Content:**  
 ```markdown
@@ -131,7 +131,7 @@ Hello everyone,
 
 I'd like to share an open-source browser application I developed for embedded developers working with small displays:
 
-**LCD Mockup Studio:** https://mitrazahiri.github.io/lcd-mockup-studio/
+**OLED2C:** https://mitrazahiri.github.io/lcd-mockup-studio/
 **Source Code:** https://github.com/MitraZahiri/lcd-mockup-studio
 
 Features:
@@ -152,7 +152,7 @@ Feedback, bug reports, and suggestions are very welcome!
 *(Attach the animated GIF demo from `docs/assets/hex_demo.gif` to this post)*  
 
 ```text
-🚀 Just shipped LCD Mockup Studio — a free browser tool for Arduino, ESP32, & embedded devs!
+🚀 Just shipped OLED2C — a free browser tool for Arduino, ESP32, & embedded devs!
 
 ✨ Convert images to 1-bit monochrome bitmaps (Atkinson/Floyd-Steinberg)
 🔍 Reverse-engineer C hex arrays back to images
@@ -171,11 +171,11 @@ GitHub: https://github.com/MitraZahiri/lcd-mockup-studio
 **Target:** [hackaday.com/submit-a-tip/](https://hackaday.com/submit-a-tip/)  
 **Email / Message:**  
 ```text
-Subject: LCD Mockup Studio: In-browser 1-bit OLED designer and C hex bitmap editor
+Subject: OLED2C: In-browser 1-bit OLED designer and C hex bitmap editor
 
 Hi Hackaday crew,
 
-I built LCD Mockup Studio, an open-source browser-based CAD and bitmap tool for microcontrollers and monochrome screens (SSD1306, Nokia 5110, etc.):
+I built OLED2C, an open-source browser-based CAD and bitmap tool for microcontrollers and monochrome screens (SSD1306, Nokia 5110, etc.):
 https://mitrazahiri.github.io/lcd-mockup-studio/
 https://github.com/MitraZahiri/lcd-mockup-studio
 
@@ -191,11 +191,11 @@ Mitra Zahiri
 ### 📚 Post 6: Add to GitHub "Awesome" Lists
 Submit a pull request to popular curated lists on GitHub:
 1. **[sindresorhus/awesome-embedded](https://github.com/sindresorhus/awesome-embedded)**
-   - Entry: `* [LCD Mockup Studio](https://mitrazahiri.github.io/lcd-mockup-studio/) - Web-based LCD/OLED mockup designer, C bitmap generator, and hex bytecode editor.`
+   - Entry: `* [OLED2C](https://mitrazahiri.github.io/lcd-mockup-studio/) - Web-based LCD/OLED mockup designer, C bitmap generator, and hex bytecode editor.`
 2. **[awesome-arduino](https://github.com/search?q=awesome-arduino)**
-   - Entry: `* [LCD Mockup Studio](https://mitrazahiri.github.io/lcd-mockup-studio/) - In-browser SSD1306/U8g2 bitmap generator, pixel editor, and display mockup tool.`
+   - Entry: `* [OLED2C](https://mitrazahiri.github.io/lcd-mockup-studio/) - In-browser SSD1306/U8g2 bitmap generator, pixel editor, and display mockup tool.`
 3. **[awesome-esp32](https://github.com/search?q=awesome-esp32)**
-   - Entry: `* [LCD Mockup Studio](https://mitrazahiri.github.io/lcd-mockup-studio/) - Display designer and bitmap converter for ESP32 displays.`
+   - Entry: `* [OLED2C](https://mitrazahiri.github.io/lcd-mockup-studio/) - Display designer and bitmap converter for ESP32 displays.`
 
 ---
 
@@ -205,4 +205,4 @@ Submit a pull request to popular curated lists on GitHub:
 - [ ] Post to Reddit (`r/arduino`, `r/esp32`).
 - [ ] Post to Hacker News (`Show HN`).
 - [ ] Share on Twitter / LinkedIn with `docs/assets/hex_demo.gif`.
-- [ ] Watch your real-time analytics dashboard to see who is using LCD Mockup Studio!
+- [ ] Watch your real-time analytics dashboard to see who is using OLED2C!

@@ -31,7 +31,7 @@ const UI = {
     home: 'Studio',
     tools: 'Tools',
     toolsTitle: 'Free Online Bitmap, Hex & OLED Tools',
-    openStudio: 'Open the full LCD Mockup Studio',
+    openStudio: 'Open the full OLED2C editor',
     openStudioText: 'Design complete LCD/OLED screens with text, icons and gauges, edit pixels, simulate the display and export C, SVG or PNG.',
     launch: 'Launch Studio →',
     related: 'Related tools',
@@ -67,7 +67,7 @@ const UI = {
     home: 'Stüdyo',
     tools: 'Araçlar',
     toolsTitle: 'Ücretsiz Online Bitmap, Hex ve OLED Araçları',
-    openStudio: 'Tam LCD Mockup Studio\'yu açın',
+    openStudio: 'OLED2C\'nin tamamını açın',
     openStudioText: 'Yazı, ikon ve göstergelerle eksiksiz LCD/OLED ekranlar tasarlayın, pikselleri düzenleyin, ekranı simüle edin ve C, SVG veya PNG olarak dışa aktarın.',
     launch: 'Stüdyoyu Aç →',
     related: 'İlgili araçlar',
@@ -212,7 +212,7 @@ function jsonLd(page, t) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'LCD Mockup Studio', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'OLED2C', item: SITE_URL },
           { '@type': 'ListItem', position: 2, name: t.tools, item: `${SITE_URL}tools/` },
           { '@type': 'ListItem', position: 3, name: page.h1, item: url },
         ],
@@ -246,7 +246,7 @@ ${hreflang}
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
     <meta name="theme-color" content="#161b22" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="LCD Mockup Studio" />
+    <meta property="og:site_name" content="OLED2C" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
@@ -263,7 +263,7 @@ ${hreflang}
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="../../">LCD Mockup <span>Studio</span></a>
+        <a class="brand" href="../../">OLED<span>2C</span></a>
         <nav aria-label="Main">
           <a href="../hex-to-image/">Hex → Image</a>
           <a href="../image-to-c-array/">Image → C Array</a>
@@ -279,7 +279,7 @@ ${body}
     <footer class="site-footer">
       <div class="wrap">
         <p>${t.footer}</p>
-        <p><a href="../../">LCD Mockup Studio</a> · <a href="https://github.com/MitraZahiri/lcd-mockup-studio">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
+        <p><a href="../../">OLED2C</a> · <a href="https://github.com/MitraZahiri/lcd-mockup-studio">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
       </div>
     </footer>
     <script type="module" src="../../src/seo/landing.js"></script>
@@ -299,7 +299,7 @@ function renderPage(page) {
     .map((f) => `        <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`)
     .join('\n')
 
-  const body = `      <p class="breadcrumb"><a href="../../">LCD Mockup Studio</a> › <a href="../">${t.tools}</a> › ${esc(page.h1)}</p>
+  const body = `      <p class="breadcrumb"><a href="../../">OLED2C</a> › <a href="../">${t.tools}</a> › ${esc(page.h1)}</p>
       <h1>${esc(page.h1)}</h1>
       <p class="lead">${page.lead}</p>
 ${tool}
@@ -343,7 +343,7 @@ ${[...related, ...relatedOther].map((p) => `          <li><a href="../${p.slug}/
 function renderHub() {
   const t = UI.en
   const card = (p) => `          <li><a href="${p.slug}/"><strong>${esc(p.h1)}</strong><br><span style="color:var(--muted)">${esc(stripTags(p.lead)).slice(0, 120)}…</span></a></li>`
-  const body = `      <p class="breadcrumb"><a href="../">LCD Mockup Studio</a> › ${t.tools}</p>
+  const body = `      <p class="breadcrumb"><a href="../">OLED2C</a> › ${t.tools}</p>
       <h1>${t.toolsTitle}</h1>
       <p class="lead">Convert images to C arrays, decode hex bytes back to images and create bitmaps for Arduino, ESP32, SSD1306 OLED, Nokia 5110 and TFT displays. Every tool is free and runs in your browser.</p>
       <section>
@@ -367,14 +367,14 @@ ${PAGES.filter((p) => p.lang === 'tr').map(card).join('\n')}
   // The hub lives one level higher than the tool pages, so fix relative links.
   return layout({
     lang: 'en',
-    title: 'Free Online Bitmap, Hex to Image & OLED Tools — LCD Mockup Studio',
+    title: 'Free Online Bitmap, Hex to Image & OLED Tools — OLED2C',
     description: 'Free browser tools for embedded developers: hex to image, C array to image, image to C array, SSD1306, U8g2 XBM, Nokia 5110, RGB565 and MicroPython bitmap converters.',
     canonical: `${SITE_URL}tools/`,
     body,
     ld: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'LCD Mockup Studio Tools',
+      name: 'OLED2C Tools',
       url: `${SITE_URL}tools/`,
       hasPart: PAGES.map((p) => ({ '@type': 'WebPage', name: p.h1, url: pageUrl(p.slug) })),
     },

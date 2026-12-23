@@ -23,7 +23,7 @@ function color(value, transparent = false) {
 
 export function validateProject(project) {
   check(project?.format === 'lcd-mockup-studio' && project.version === 1,
-    'This is not a supported LCD Mockup Studio project (version 1).')
+    'This is not a supported OLED2C project (version 1).')
   const display = {
     width: number(project.display?.width, 'display width', 1),
     height: number(project.display?.height, 'display height', 1),

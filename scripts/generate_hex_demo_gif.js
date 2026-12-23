@@ -297,7 +297,7 @@ function renderHexDemoScene(opts = {}) {
   // Brand icon & title
   cv.fillRect(10, 6, 24, 24, 8)
   cv.drawText('L', 18, 12, 7)
-  cv.drawText('LCD Mockup Studio', 42, 10, 7)
+  cv.drawText('OLED2C', 42, 10, 7)
   cv.drawText('Untitled Project', 42, 21, 5)
 
   // Topbar actions: Export PNG, Export SVG, Export Code

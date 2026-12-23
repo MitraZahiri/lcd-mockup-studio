@@ -1,5 +1,5 @@
 /**
- * Interactive Live Simulation Mode for LCD Mockup Studio
+ * Interactive Live Simulation Mode for OLED2C
  * Simulates real-time embedded hardware behavior:
  * - Ticking real-time clock & blinking colons
  * - Dynamic sensor telemetry jitter (temperature, voltage, humidity)

@@ -1,16 +1,16 @@
-# LCD Mockup Studio
+# OLED2C
 
 **Convert images to C bitmap arrays — and C arrays back to images — with a live two-way pixel editor. For Arduino, ESP32, STM32 and Pico on SSD1306 OLED, Nokia 5110 and other LCDs.**
 
-A modern, in-browser alternative to image2cpp, LCD Assistant and KasperCalc. Nothing to install, nothing uploaded.
+*Formerly LCD Mockup Studio.* A modern, in-browser alternative to image2cpp, LCD Assistant and KasperCalc. Nothing to install, nothing uploaded.
 
-### [▶ Open LCD Mockup Studio in your browser](https://mitrazahiri.github.io/lcd-mockup-studio/)
+### [▶ Open OLED2C in your browser](https://mitrazahiri.github.io/lcd-mockup-studio/)
 
 [![Deploy to GitHub Pages](https://github.com/MitraZahiri/lcd-mockup-studio/actions/workflows/deploy.yml/badge.svg)](https://github.com/MitraZahiri/lcd-mockup-studio/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-facc15)](LICENSE)
 
 <div align="center">
-  <img src="docs/assets/demo.gif" alt="Converting an image to an OLED bitmap and exporting C code in LCD Mockup Studio" width="720" />
+  <img src="docs/assets/oled2c_demo.gif" alt="Converting an image to an OLED bitmap and exporting C code in OLED2C" width="720" />
 </div>
 
 ## What it does
@@ -28,7 +28,7 @@ A modern, in-browser alternative to image2cpp, LCD Assistant and KasperCalc. Not
 
 ## How it compares
 
-| | **LCD Mockup Studio** | image2cpp | LCD Assistant | KasperCalc |
+| | **OLED2C** | image2cpp | LCD Assistant | KasperCalc |
 | :--- | :---: | :---: | :---: | :---: |
 | Image → C array | ✅ | ✅ | ✅ | ✅ |
 | C array → image | ✅ | ❌ | ❌ | ✅ |

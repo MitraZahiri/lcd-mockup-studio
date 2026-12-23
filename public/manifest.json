@@ -1,6 +1,6 @@
 {
-  "name": "LCD Mockup Studio & C Bitmap Hex Editor",
-  "short_name": "LCD Studio",
+  "name": "OLED2C — Image to C Array Converter",
+  "short_name": "OLED2C",
   "description": "Free online embedded display mockup studio, image to C bitmap generator, and interactive hex bytecode pixel editor for Arduino and ESP32.",
   "start_url": "./",
   "scope": "./",
