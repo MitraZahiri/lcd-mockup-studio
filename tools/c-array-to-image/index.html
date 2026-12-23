@@ -11,7 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
     <meta name="theme-color" content="#161b22" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="LCD Mockup Studio" />
+    <meta property="og:site_name" content="OLED2C" />
     <meta property="og:url" content="https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/" />
     <meta property="og:title" content="C Array to Image — View PROGMEM Bitmap Arrays from Arduino Code" />
     <meta property="og:description" content="Paste a C/C++ bitmap array (const unsigned char PROGMEM) from an Arduino, ESP32 or STM32 project and see the image instantly. Reverse engineer OLED logos and icons, then export PNG or edit the pixels." />
@@ -23,15 +23,15 @@
     <script>
       window.LCD_ANALYTICS_CONFIG = {"gaMeasurementId":"","goatCounterCode":"mitrazahiri","debug":false};
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/#app","name":"C Array to Image Viewer","url":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/","description":"Paste a C/C++ bitmap array (const unsigned char PROGMEM) from an Arduino, ESP32 or STM32 project and see the image instantly. Reverse engineer OLED logos and icons, then export PNG or edit the pixels.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/lcd-mockup-studio/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LCD Mockup Studio","item":"https://mitrazahiri.github.io/lcd-mockup-studio/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/"},{"@type":"ListItem","position":3,"name":"C Array to Image Viewer","item":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find the width and height of a C bitmap array?","acceptedAnswer":{"@type":"Answer","text":"Look for #define …_WIDTH / …_HEIGHT macros or the drawBitmap() call that uses the array. If there are none, divide the byte count: for 1-bit horizontal data, bytes = ceil(width/8) × height. The auto-detect button tries common display sizes for you."}},{"@type":"Question","name":"Can I edit the image and get a new C array back?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Open in full editor\" to load the array into LCD Mockup Studio, draw or erase pixels, and the C code updates live in the same format."}},{"@type":"Question","name":"Does it work with STM32, ESP-IDF or plain C projects?","acceptedAnswer":{"@type":"Answer","text":"Yes. The parser only looks for the byte values, so the platform does not matter."}}]}]}</script>
-    <script type="module" crossorigin src="../../assets/dithering-DkVbVgBq.js"></script>
-    <script type="module" crossorigin src="../../assets/landing-DOsOgkHy.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/#app","name":"C Array to Image Viewer","url":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/","description":"Paste a C/C++ bitmap array (const unsigned char PROGMEM) from an Arduino, ESP32 or STM32 project and see the image instantly. Reverse engineer OLED logos and icons, then export PNG or edit the pixels.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/lcd-mockup-studio/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OLED2C","item":"https://mitrazahiri.github.io/lcd-mockup-studio/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/"},{"@type":"ListItem","position":3,"name":"C Array to Image Viewer","item":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find the width and height of a C bitmap array?","acceptedAnswer":{"@type":"Answer","text":"Look for #define …_WIDTH / …_HEIGHT macros or the drawBitmap() call that uses the array. If there are none, divide the byte count: for 1-bit horizontal data, bytes = ceil(width/8) × height. The auto-detect button tries common display sizes for you."}},{"@type":"Question","name":"Can I edit the image and get a new C array back?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Open in full editor\" to load the array into OLED2C, draw or erase pixels, and the C code updates live in the same format."}},{"@type":"Question","name":"Does it work with STM32, ESP-IDF or plain C projects?","acceptedAnswer":{"@type":"Answer","text":"Yes. The parser only looks for the byte values, so the platform does not matter."}}]}]}</script>
+    <script type="module" crossorigin src="../../assets/dithering-Bt3oj0nP.js"></script>
+    <script type="module" crossorigin src="../../assets/landing-CCnLpvbQ.js"></script>
     <link rel="stylesheet" crossorigin href="../../assets/landing-COKeVsWp.css">
   </head>
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="../../">LCD Mockup <span>Studio</span></a>
+        <a class="brand" href="../../">OLED<span>2C</span></a>
         <nav aria-label="Main">
           <a href="../hex-to-image/">Hex → Image</a>
           <a href="../image-to-c-array/">Image → C Array</a>
@@ -42,7 +42,7 @@
       </div>
     </header>
     <main class="wrap">
-      <p class="breadcrumb"><a href="../../">LCD Mockup Studio</a> › <a href="../">Tools</a> › C Array to Image Viewer</p>
+      <p class="breadcrumb"><a href="../../">OLED2C</a> › <a href="../">Tools</a> › C Array to Image Viewer</p>
       <h1>C Array to Image Viewer</h1>
       <p class="lead">Found a <code>static const unsigned char PROGMEM logo[]</code> in someone's firmware and want to see what it draws? Paste the whole array here.</p>
 <div class="tool" data-tool="hex">
@@ -107,11 +107,11 @@ static const unsigned char logo_bits[] PROGMEM = {
       <section class="faq">
         <h2>Frequently asked questions</h2>
         <details><summary>How do I find the width and height of a C bitmap array?</summary><p>Look for #define …_WIDTH / …_HEIGHT macros or the drawBitmap() call that uses the array. If there are none, divide the byte count: for 1-bit horizontal data, bytes = ceil(width/8) × height. The auto-detect button tries common display sizes for you.</p></details>
-        <details><summary>Can I edit the image and get a new C array back?</summary><p>Yes. Click &quot;Open in full editor&quot; to load the array into LCD Mockup Studio, draw or erase pixels, and the C code updates live in the same format.</p></details>
+        <details><summary>Can I edit the image and get a new C array back?</summary><p>Yes. Click &quot;Open in full editor&quot; to load the array into OLED2C, draw or erase pixels, and the C code updates live in the same format.</p></details>
         <details><summary>Does it work with STM32, ESP-IDF or plain C projects?</summary><p>Yes. The parser only looks for the byte values, so the platform does not matter.</p></details>
       </section>
       <section class="cta">
-        <h2>Open the full LCD Mockup Studio</h2>
+        <h2>Open the full OLED2C editor</h2>
         <p>Design complete LCD/OLED screens with text, icons and gauges, edit pixels, simulate the display and export C, SVG or PNG.</p>
         <p><a class="btn btn-primary" href="../../">Launch Studio →</a></p>
       </section>
@@ -135,7 +135,7 @@ static const unsigned char logo_bits[] PROGMEM = {
     <footer class="site-footer">
       <div class="wrap">
         <p>Free, open-source and 100% client-side. Your images and code never leave your browser.</p>
-        <p><a href="../../">LCD Mockup Studio</a> · <a href="https://github.com/MitraZahiri/lcd-mockup-studio">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
+        <p><a href="../../">OLED2C</a> · <a href="https://github.com/MitraZahiri/lcd-mockup-studio">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
       </div>
     </footer>
   </body>
