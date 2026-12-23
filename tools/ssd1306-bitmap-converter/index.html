@@ -6,26 +6,26 @@
     <title>SSD1306 OLED Bitmap Converter — 128x64 &amp; 128x32 Image to Code</title>
     <meta name="description" content="Convert images to SSD1306 OLED bitmaps for Arduino and ESP32. 128x64 and 128x32 presets, dithering, Adafruit_SSD1306 drawBitmap and U8g2 output, plus a hex viewer to decode existing SSD1306 arrays." />
     <meta name="author" content="Mitra Zahiri" />
-    <link rel="canonical" href="https://mitrazahiri.github.io/lcd-mockup-studio/tools/ssd1306-bitmap-converter/" />
+    <link rel="canonical" href="https://mitrazahiri.github.io/oled2c/tools/ssd1306-bitmap-converter/" />
 
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
     <meta name="theme-color" content="#161b22" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="OLED2C" />
-    <meta property="og:url" content="https://mitrazahiri.github.io/lcd-mockup-studio/tools/ssd1306-bitmap-converter/" />
+    <meta property="og:url" content="https://mitrazahiri.github.io/oled2c/tools/ssd1306-bitmap-converter/" />
     <meta property="og:title" content="SSD1306 OLED Bitmap Converter — 128x64 &amp; 128x32 Image to Code" />
     <meta property="og:description" content="Convert images to SSD1306 OLED bitmaps for Arduino and ESP32. 128x64 and 128x32 presets, dithering, Adafruit_SSD1306 drawBitmap and U8g2 output, plus a hex viewer to decode existing SSD1306 arrays." />
-    <meta property="og:image" content="https://mitrazahiri.github.io/lcd-mockup-studio/og-image.png" />
+    <meta property="og:image" content="https://mitrazahiri.github.io/oled2c/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SSD1306 OLED Bitmap Converter — 128x64 &amp; 128x32 Image to Code" />
     <meta name="twitter:description" content="Convert images to SSD1306 OLED bitmaps for Arduino and ESP32. 128x64 and 128x32 presets, dithering, Adafruit_SSD1306 drawBitmap and U8g2 output, plus a hex viewer to decode existing SSD1306 arrays." />
-    <meta name="twitter:image" content="https://mitrazahiri.github.io/lcd-mockup-studio/og-image.png" />
+    <meta name="twitter:image" content="https://mitrazahiri.github.io/oled2c/og-image.png" />
     <script>
       window.LCD_ANALYTICS_CONFIG = {"gaMeasurementId":"","goatCounterCode":"mitrazahiri","debug":false};
     </script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/ssd1306-bitmap-converter/#app","name":"SSD1306 OLED Bitmap Converter","url":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/ssd1306-bitmap-converter/","description":"Convert images to SSD1306 OLED bitmaps for Arduino and ESP32. 128x64 and 128x32 presets, dithering, Adafruit_SSD1306 drawBitmap and U8g2 output, plus a hex viewer to decode existing SSD1306 arrays.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/lcd-mockup-studio/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OLED2C","item":"https://mitrazahiri.github.io/lcd-mockup-studio/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/"},{"@type":"ListItem","position":3,"name":"SSD1306 OLED Bitmap Converter","item":"https://mitrazahiri.github.io/lcd-mockup-studio/tools/ssd1306-bitmap-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What size should an SSD1306 bitmap be?","acceptedAnswer":{"@type":"Answer","text":"128 × 64 pixels (1024 bytes) for the 0.96\" module and 128 × 32 (512 bytes) for the 0.91\" module. Smaller icons can be drawn anywhere on screen."}},{"@type":"Question","name":"My SSD1306 image is shifted by 2 pixels.","acceptedAnswer":{"@type":"Answer","text":"Your module probably has an SH1106 controller (132-column RAM). Use an SH1106 driver or the U8g2 SH1106 constructor."}},{"@type":"Question","name":"Does this work with ESP32 and ESP8266?","acceptedAnswer":{"@type":"Answer","text":"Yes. The generated header uses PROGMEM guards that compile on AVR, ESP8266, ESP32 and ARM."}}]}]}</script>
-    <script type="module" crossorigin src="../../assets/dithering-Bt3oj0nP.js"></script>
-    <script type="module" crossorigin src="../../assets/landing-CCnLpvbQ.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/oled2c/tools/ssd1306-bitmap-converter/#app","name":"SSD1306 OLED Bitmap Converter","url":"https://mitrazahiri.github.io/oled2c/tools/ssd1306-bitmap-converter/","description":"Convert images to SSD1306 OLED bitmaps for Arduino and ESP32. 128x64 and 128x32 presets, dithering, Adafruit_SSD1306 drawBitmap and U8g2 output, plus a hex viewer to decode existing SSD1306 arrays.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/oled2c/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OLED2C","item":"https://mitrazahiri.github.io/oled2c/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/oled2c/tools/"},{"@type":"ListItem","position":3,"name":"SSD1306 OLED Bitmap Converter","item":"https://mitrazahiri.github.io/oled2c/tools/ssd1306-bitmap-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What size should an SSD1306 bitmap be?","acceptedAnswer":{"@type":"Answer","text":"128 × 64 pixels (1024 bytes) for the 0.96\" module and 128 × 32 (512 bytes) for the 0.91\" module. Smaller icons can be drawn anywhere on screen."}},{"@type":"Question","name":"My SSD1306 image is shifted by 2 pixels.","acceptedAnswer":{"@type":"Answer","text":"Your module probably has an SH1106 controller (132-column RAM). Use an SH1106 driver or the U8g2 SH1106 constructor."}},{"@type":"Question","name":"Does this work with ESP32 and ESP8266?","acceptedAnswer":{"@type":"Answer","text":"Yes. The generated header uses PROGMEM guards that compile on AVR, ESP8266, ESP32 and ARM."}}]}]}</script>
+    <script type="module" crossorigin src="../../assets/dithering-C0DtE6cK.js"></script>
+    <script type="module" crossorigin src="../../assets/landing-DXlS8LgA.js"></script>
     <link rel="stylesheet" crossorigin href="../../assets/landing-COKeVsWp.css">
   </head>
   <body>
@@ -152,7 +152,7 @@ void loop() {}</pre>
     <footer class="site-footer">
       <div class="wrap">
         <p>Free, open-source and 100% client-side. Your images and code never leave your browser.</p>
-        <p><a href="../../">OLED2C</a> · <a href="https://github.com/MitraZahiri/lcd-mockup-studio">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
+        <p><a href="../../">OLED2C</a> · <a href="https://github.com/MitraZahiri/oled2c">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
       </div>
     </footer>
   </body>

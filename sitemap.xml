@@ -1,82 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/hex-to-image/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/hex-to-image/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/c-array-to-image/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/c-array-to-image/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/byte-array-to-image/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/byte-array-to-image/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/image-to-c-array/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/image-to-c-array/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/image-to-byte-array/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/image-to-byte-array/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/ssd1306-bitmap-converter/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/ssd1306-bitmap-converter/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/u8g2-xbm-converter/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/u8g2-xbm-converter/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/adafruit-gfx-bitmap-converter/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/adafruit-gfx-bitmap-converter/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/nokia-5110-bitmap-converter/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/nokia-5110-bitmap-converter/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/rgb565-converter/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/rgb565-converter/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/image2cpp-alternative/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/image2cpp-alternative/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/micropython-framebuf-converter/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/micropython-framebuf-converter/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/hex-kodu-resme-cevirme/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/hex-kodu-resme-cevirme/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://mitrazahiri.github.io/lcd-mockup-studio/tools/resmi-c-dizisine-cevirme/</loc>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/resmi-c-dizisine-cevirme/</loc>
     <lastmod>2026-12-23</lastmod>
     <priority>0.7</priority>
   </url>
