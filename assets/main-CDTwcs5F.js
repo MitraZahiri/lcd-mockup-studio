@@ -757,12 +757,6 @@ import{$ as e,A as t,B as n,C as r,D as i,E as a,F as o,G as s,H as c,I as l,J a
 
       </div>
 
-
-      <div class="workspace-hint">
-        Reference stays on the left.
-        This canvas contains only editable elements.
-      </div>
-
     </main>
 
 
