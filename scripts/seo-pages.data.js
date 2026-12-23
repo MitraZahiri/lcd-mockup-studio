@@ -2,7 +2,7 @@
 // Each page targets one search intent and embeds a working mini tool.
 // Body sections are trusted HTML authored here.
 
-export const SITE_URL = 'https://mitrazahiri.github.io/lcd-mockup-studio/'
+export const SITE_URL = 'https://mitrazahiri.github.io/oled2c/'
 
 const ADAFRUIT_SNIPPET = `#include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>

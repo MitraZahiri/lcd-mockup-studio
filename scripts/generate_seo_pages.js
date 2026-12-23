@@ -279,7 +279,7 @@ ${body}
     <footer class="site-footer">
       <div class="wrap">
         <p>${t.footer}</p>
-        <p><a href="../../">OLED2C</a> · <a href="https://github.com/MitraZahiri/lcd-mockup-studio">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
+        <p><a href="../../">OLED2C</a> · <a href="https://github.com/MitraZahiri/oled2c">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
       </div>
     </footer>
     <script type="module" src="../../src/seo/landing.js"></script>

@@ -1,6 +1,6 @@
 # OLED2C — Full Feature Reference
 
-[← Back to README](../README.md) · [Open the app](https://mitrazahiri.github.io/lcd-mockup-studio/)
+[← Back to README](../README.md) · [Open the app](https://mitrazahiri.github.io/oled2c/)
 
 <div align="center">
   <img src="assets/telegraph_demo.gif" alt="1-bit wirephoto scanline engraving workflow" width="720" />

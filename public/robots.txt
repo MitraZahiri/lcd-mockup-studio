@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mitrazahiri.github.io/lcd-mockup-studio/sitemap.xml
+Sitemap: https://mitrazahiri.github.io/oled2c/sitemap.xml

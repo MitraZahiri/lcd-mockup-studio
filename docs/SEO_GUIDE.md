@@ -10,7 +10,7 @@ Aşağıdakileri **senin** yapman gerekiyor (hesap ve paylaşım gerektiriyor).
 ## 1. Google Search Console (ilk gün, 10 dakika)
 
 1. https://search.google.com/search-console → **Mülk ekle** → **URL ön eki** →
-   `https://mitrazahiri.github.io/lcd-mockup-studio/`
+   `https://mitrazahiri.github.io/oled2c/`
 2. Doğrulama yöntemi olarak **HTML etiketi**'ni seç. Verilen `<meta name="google-site-verification" ...>`
    satırını `index.html` içindeki `<head>` bölümüne ekle, commit + push et, sonra **Doğrula**'ya bas.
 3. Sol menü → **Site haritaları** → `sitemap.xml` yaz → **Gönder**.

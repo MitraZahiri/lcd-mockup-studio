@@ -6,8 +6,8 @@ Thank you for your interest in contributing to **OLED2C**! We welcome community 
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/MitraZahiri/lcd-mockup-studio.git
-   cd lcd-mockup-studio
+   git clone https://github.com/MitraZahiri/oled2c.git
+   cd oled2c
    ```
 
 2. **Install dependencies**:

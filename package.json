@@ -1,5 +1,5 @@
 {
-  "name": "lcd-mockup-studio",
+  "name": "oled2c",
   "version": "1.0.0",
   "description": "Turn photos of LCD/OLED screens into editable mockups, convert images to C bitmaps, and decode/edit hex bytecode for Arduino, ESP32, and microcontrollers.",
   "author": "Mitra Zahiri",

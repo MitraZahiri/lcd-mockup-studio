@@ -4,9 +4,9 @@
 
 *Formerly LCD Mockup Studio.* A modern, in-browser alternative to image2cpp, LCD Assistant and KasperCalc. Nothing to install, nothing uploaded.
 
-### [▶ Open OLED2C in your browser](https://mitrazahiri.github.io/lcd-mockup-studio/)
+### [▶ Open OLED2C in your browser](https://mitrazahiri.github.io/oled2c/)
 
-[![Deploy to GitHub Pages](https://github.com/MitraZahiri/lcd-mockup-studio/actions/workflows/deploy.yml/badge.svg)](https://github.com/MitraZahiri/lcd-mockup-studio/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/MitraZahiri/oled2c/actions/workflows/deploy.yml/badge.svg)](https://github.com/MitraZahiri/oled2c/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-facc15)](LICENSE)
 
 <div align="center">
@@ -41,7 +41,7 @@
 ## Quick recipes
 
 ### Logo → SSD1306 OLED code
-1. Open the [studio](https://mitrazahiri.github.io/lcd-mockup-studio/) and paste your image (<kbd>Ctrl</kbd>+<kbd>V</kbd>) or click **Upload**.
+1. Open the [studio](https://mitrazahiri.github.io/oled2c/) and paste your image (<kbd>Ctrl</kbd>+<kbd>V</kbd>) or click **Upload**.
 2. Pick a dither style: **Atkinson** for logos, **Floyd-Steinberg** for photos.
 3. Click **Export Code**, choose **Adafruit_GFX**, **U8g2** or **MicroPython**.
 4. Copy the array, or download a ready-to-flash `.ino` sketch.
@@ -65,8 +65,8 @@ u8g2.drawXBMP(0, 0, 128, 64, logo);
 ## Run locally
 
 ```bash
-git clone https://github.com/MitraZahiri/lcd-mockup-studio.git
-cd lcd-mockup-studio
+git clone https://github.com/MitraZahiri/oled2c.git
+cd oled2c
 npm install
 npm run dev     # local dev server
 npm test        # unit tests

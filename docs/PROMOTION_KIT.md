@@ -14,7 +14,7 @@ Visitors cannot view any metrics or dashboards. Only you can log in to view traf
 ### Option A: Google Analytics 4 (Recommended)
 1. Go to [analytics.google.com](https://analytics.google.com) and sign in with your Google account.
 2. Click **Admin** (gear icon at bottom left) ➔ **Create Property** ➔ Enter `OLED2C`.
-3. Choose **Web** as the platform ➔ Enter URL: `https://mitrazahiri.github.io/lcd-mockup-studio/`.
+3. Choose **Web** as the platform ➔ Enter URL: `https://mitrazahiri.github.io/oled2c/`.
 4. Copy your **Measurement ID** (it starts with `G-`, e.g. `G-ABC123XYZ`).
 5. Open `index.html` and paste your ID into `gaMeasurementId`:
    ```html
@@ -78,8 +78,8 @@ I made a free, open-source tool for small displays like the SSD1306 and Nokia 51
 - **C array to image:** paste an existing `{ 0x00, 0xFF, ... }` array and see what it looks like without flashing a board.
 - **Pixel editor:** draw on the preview and the code updates. Edit the code and the preview updates.
 
-Try it: https://mitrazahiri.github.io/lcd-mockup-studio/
-Source (MIT): https://github.com/MitraZahiri/lcd-mockup-studio
+Try it: https://mitrazahiri.github.io/oled2c/
+Source (MIT): https://github.com/MitraZahiri/oled2c
 
 Your images and code stay in your browser. The site only keeps anonymous visit and button-click counts, without cookies.
 
@@ -97,8 +97,8 @@ I'd love feedback: if you try it with one of your own images, where do you get s
 ```markdown
 Hi HN! I built OLED2C, an open-source web application for firmware engineers, retro computing enthusiasts, and embedded makers.
 
-URL: https://mitrazahiri.github.io/lcd-mockup-studio/
-GitHub: https://github.com/MitraZahiri/lcd-mockup-studio
+URL: https://mitrazahiri.github.io/oled2c/
+GitHub: https://github.com/MitraZahiri/oled2c
 
 The problem:
 Converting graphics for monochrome screens (SSD1306, SH1106, PCD8544, ST7565) usually involves running old abandoned desktop tools or manual GIMP workflows. Conversely, reverse-engineering or tweaking byte arrays (`const unsigned char bitmap[] PROGMEM = { ... }`) embedded in firmware requires flashing a physical microcontroller.
@@ -131,8 +131,8 @@ Hello everyone,
 
 I'd like to share an open-source browser application I developed for embedded developers working with small displays:
 
-**OLED2C:** https://mitrazahiri.github.io/lcd-mockup-studio/
-**Source Code:** https://github.com/MitraZahiri/lcd-mockup-studio
+**OLED2C:** https://mitrazahiri.github.io/oled2c/
+**Source Code:** https://github.com/MitraZahiri/oled2c
 
 Features:
 - Live two-way synchronization between C hex byte arrays and pixel preview.
@@ -159,8 +159,8 @@ Feedback, bug reports, and suggestions are very welcome!
 ✏️ Live 2-way pixel editor (KasperCalc-style)
 📦 1-click export for Adafruit_GFX & U8g2
 
-Try it live: https://mitrazahiri.github.io/lcd-mockup-studio/
-GitHub: https://github.com/MitraZahiri/lcd-mockup-studio
+Try it live: https://mitrazahiri.github.io/oled2c/
+GitHub: https://github.com/MitraZahiri/oled2c
 
 #embedded #arduino #esp32 #iot #microcontrollers #electronics #opensource #u8g2
 ```
@@ -176,8 +176,8 @@ Subject: OLED2C: In-browser 1-bit OLED designer and C hex bitmap editor
 Hi Hackaday crew,
 
 I built OLED2C, an open-source browser-based CAD and bitmap tool for microcontrollers and monochrome screens (SSD1306, Nokia 5110, etc.):
-https://mitrazahiri.github.io/lcd-mockup-studio/
-https://github.com/MitraZahiri/lcd-mockup-studio
+https://mitrazahiri.github.io/oled2c/
+https://github.com/MitraZahiri/oled2c
 
 Beyond standard 1-bit dithering (Floyd-Steinberg, Atkinson), it features a two-way hex bytecode decoder: you can paste any mysterious C array from an old GitHub repository, and it decodes the image and lets you paint pixels directly to update the hex array in real time. It also exports directly to Adafruit_GFX and U8g2 formats.
 
@@ -191,11 +191,11 @@ Mitra Zahiri
 ### 📚 Post 6: Add to GitHub "Awesome" Lists
 Submit a pull request to popular curated lists on GitHub:
 1. **[sindresorhus/awesome-embedded](https://github.com/sindresorhus/awesome-embedded)**
-   - Entry: `* [OLED2C](https://mitrazahiri.github.io/lcd-mockup-studio/) - Web-based LCD/OLED mockup designer, C bitmap generator, and hex bytecode editor.`
+   - Entry: `* [OLED2C](https://mitrazahiri.github.io/oled2c/) - Web-based LCD/OLED mockup designer, C bitmap generator, and hex bytecode editor.`
 2. **[awesome-arduino](https://github.com/search?q=awesome-arduino)**
-   - Entry: `* [OLED2C](https://mitrazahiri.github.io/lcd-mockup-studio/) - In-browser SSD1306/U8g2 bitmap generator, pixel editor, and display mockup tool.`
+   - Entry: `* [OLED2C](https://mitrazahiri.github.io/oled2c/) - In-browser SSD1306/U8g2 bitmap generator, pixel editor, and display mockup tool.`
 3. **[awesome-esp32](https://github.com/search?q=awesome-esp32)**
-   - Entry: `* [OLED2C](https://mitrazahiri.github.io/lcd-mockup-studio/) - Display designer and bitmap converter for ESP32 displays.`
+   - Entry: `* [OLED2C](https://mitrazahiri.github.io/oled2c/) - Display designer and bitmap converter for ESP32 displays.`
 
 ---
 
