@@ -24,8 +24,8 @@
       window.LCD_ANALYTICS_CONFIG = {"gaMeasurementId":"","goatCounterCode":"mitrazahiri","debug":false};
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/oled2c/tools/image2cpp-alternative/#app","name":"A Modern image2cpp & LCD Assistant Alternative","url":"https://mitrazahiri.github.io/oled2c/tools/image2cpp-alternative/","description":"Looking for an image2cpp or LCD Assistant alternative? OLED2C converts images to C arrays, decodes hex back to images, and adds a pixel editor, dithering and UI mockups. Free and open source.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/oled2c/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OLED2C","item":"https://mitrazahiri.github.io/oled2c/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/oled2c/tools/"},{"@type":"ListItem","position":3,"name":"A Modern image2cpp & LCD Assistant Alternative","item":"https://mitrazahiri.github.io/oled2c/tools/image2cpp-alternative/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is OLED2C free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is free and MIT-licensed. The source is on GitHub."}},{"@type":"Question","name":"Will my existing image2cpp arrays work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste them into the hex to image tool to view or edit them; the byte formats are identical."}}]}]}</script>
-    <script type="module" crossorigin src="../../assets/dithering-D7f0bmQq.js"></script>
-    <script type="module" crossorigin src="../../assets/landing-BffETton.js"></script>
+    <script type="module" crossorigin src="../../assets/dithering-qFs24-zW.js"></script>
+    <script type="module" crossorigin src="../../assets/landing-BU9bU2mW.js"></script>
     <link rel="stylesheet" crossorigin href="../../assets/landing-9tlT8oi4.css">
   </head>
   <body>
@@ -48,9 +48,9 @@
 <div class="tool" data-tool="image">
   <label class="drop" data-role="drop">📁 Click, drop or paste (Ctrl+V) an image<input type="file" class="visually-hidden" accept="image/*" data-role="file"></label>
   <div class="controls">
-    <label>Screen<select data-role="screen"><option value="128x64">SSD1306 OLED · 128 × 64</option><option value="128x32">SSD1306 OLED · 128 × 32</option><option value="84x48">Nokia 5110 · 84 × 48</option><option value="custom">Custom size</option></select></label>
-    <label>Style<select data-role="dither"><option value="threshold">Threshold (logos, text)</option><option value="atkinson">Atkinson (photos)</option><option value="floyd-steinberg">Floyd–Steinberg</option><option value="bayer4">Bayer 4×4</option><option value="bayer8">Bayer 8×8</option></select></label>
-    <label>Output<select data-role="format"><option value="adafruit">Adafruit GFX drawBitmap (.h)</option><option value="xbm">U8g2 drawXBMP / XBM (.h)</option><option value="u8g2">Vertical pages / SSD1306 RAM (.h)</option><option value="micropython">MicroPython framebuf (.py)</option><option value="arduino_sketch">Complete Arduino sketch (.ino)</option></select></label>
+    <label>Screen<select data-role="screen"><option value="128x64">SSD1306 OLED · 128 × 64</option><option value="128x32">SSD1306 OLED · 128 × 32</option><option value="84x48">Nokia 5110 · 84 × 48</option><option value="128x160" data-color>ST7735 color TFT · 128 × 160</option><option value="240x240" data-color>ST7789 color TFT · 240 × 240</option><option value="240x320" data-color>ILI9341 color TFT · 240 × 320</option><option value="custom">Custom size</option></select></label>
+    <label data-mono>Style<select data-role="dither"><option value="threshold">Threshold (logos, text)</option><option value="atkinson">Atkinson (photos)</option><option value="floyd-steinberg">Floyd–Steinberg</option><option value="bayer4">Bayer 4×4</option><option value="bayer8">Bayer 8×8</option></select></label>
+    <label>Output<select data-role="format"><option value="adafruit">Adafruit GFX drawBitmap (.h)</option><option value="xbm">U8g2 drawXBMP / XBM (.h)</option><option value="u8g2">Vertical pages / SSD1306 RAM (.h)</option><option value="micropython">MicroPython framebuf (.py)</option><option value="arduino_sketch">Complete Arduino sketch (.ino)</option><option value="rgb565">RGB565 color, for TFT screens (.h)</option></select></label>
     <label class="inline"><input type="checkbox" data-role="invert"> Invert</label>
   </div>
   <details class="more" data-role="more">
@@ -59,13 +59,13 @@
       <label>Width<input type="number" data-role="width" min="1" max="1024"></label>
       <label>Height<input type="number" data-role="height" min="1" max="1024"></label>
       <label class="inline"><input type="checkbox" data-role="keep" checked> Keep proportions</label>
-      <label>Threshold<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
+      <label data-mono>Threshold<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
       <label>Variable name<input type="text" data-role="var" value="bitmap" size="12"></label>
     </div>
   </details>
   <div class="tool-grid">
     <div>
-      <div class="preview-box"><canvas data-role="preview" aria-label="1-bit preview"></canvas></div>
+      <div class="preview-box"><canvas data-role="preview" aria-label="Preview"></canvas></div>
       <div class="status" data-role="status" aria-live="polite"></div>
     </div>
     <div>
@@ -73,7 +73,7 @@
       <div class="controls">
         <button type="button" class="btn btn-primary" data-role="copy" data-label="📋 Copy code">📋 Copy code</button>
         <button type="button" class="btn" data-role="download">⬇ Download file</button>
-        <button type="button" class="btn" data-role="edit">✏️ Edit pixels</button>
+        <button type="button" class="btn" data-role="edit" data-mono>✏️ Edit pixels</button>
       </div>
     </div>
   </div>
@@ -88,7 +88,8 @@
     <tr><td>Hex / C array → image</td><td>✅</td><td>✅</td></tr>
     <tr><td>Atkinson, Floyd–Steinberg, Bayer dithering</td><td>✅</td><td>✅</td></tr>
     <tr><td>LSB-first bytes for U8g2 / XBM</td><td>✅</td><td>✅ “Swap bits” option</td></tr>
-    <tr><td>Image → RGB565 / RGB888</td><td>❌ opens existing RGB565 arrays only</td><td>✅</td></tr>
+    <tr><td>Image → RGB565 (color TFT)</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Image → RGB888</td><td>❌</td><td>✅</td></tr>
     <tr><td>Several images at once, GFXbitmapFont output</td><td>❌</td><td>✅</td></tr>
     <tr><td>MicroPython framebuf output</td><td>✅</td><td>❌</td></tr>
     <tr><td>Pixel editor with live code sync</td><td>✅</td><td>❌</td></tr>
@@ -124,6 +125,7 @@
           <li><a href="../adafruit-gfx-bitmap-converter/">Adafruit GFX</a></li>
           <li><a href="../nokia-5110-bitmap-converter/">Nokia 5110</a></li>
           <li><a href="../rgb565-converter/">RGB565 Viewer</a></li>
+          <li><a href="../image-to-rgb565/">Image to RGB565</a></li>
           <li><a href="../micropython-framebuf-converter/">MicroPython framebuf</a></li>
         </ul>
       </section>

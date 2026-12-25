@@ -24,8 +24,8 @@
       window.LCD_ANALYTICS_CONFIG = {"gaMeasurementId":"","goatCounterCode":"mitrazahiri","debug":false};
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/oled2c/tools/c-array-to-image/#app","name":"C Array to Image Viewer","url":"https://mitrazahiri.github.io/oled2c/tools/c-array-to-image/","description":"Paste a C/C++ bitmap array (const unsigned char PROGMEM) from an Arduino, ESP32 or STM32 project and see the image instantly. Reverse engineer OLED logos and icons, then export PNG or edit the pixels.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/oled2c/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OLED2C","item":"https://mitrazahiri.github.io/oled2c/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/oled2c/tools/"},{"@type":"ListItem","position":3,"name":"C Array to Image Viewer","item":"https://mitrazahiri.github.io/oled2c/tools/c-array-to-image/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find the width and height of a C bitmap array?","acceptedAnswer":{"@type":"Answer","text":"Look for #define …_WIDTH / …_HEIGHT macros or the drawBitmap() call that uses the array. If there are none, divide the byte count: for 1-bit horizontal data, bytes = ceil(width/8) × height. The auto-detect button tries common display sizes for you."}},{"@type":"Question","name":"Can I edit the image and get a new C array back?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click \"Open in full editor\" to load the array into OLED2C, draw or erase pixels, and the C code updates live in the same format."}},{"@type":"Question","name":"Does it work with STM32, ESP-IDF or plain C projects?","acceptedAnswer":{"@type":"Answer","text":"Yes. The parser only looks for the byte values, so the platform does not matter."}}]}]}</script>
-    <script type="module" crossorigin src="../../assets/dithering-D7f0bmQq.js"></script>
-    <script type="module" crossorigin src="../../assets/landing-BffETton.js"></script>
+    <script type="module" crossorigin src="../../assets/dithering-qFs24-zW.js"></script>
+    <script type="module" crossorigin src="../../assets/landing-BU9bU2mW.js"></script>
     <link rel="stylesheet" crossorigin href="../../assets/landing-9tlT8oi4.css">
   </head>
   <body>
@@ -127,6 +127,7 @@ static const unsigned char logo_bits[] PROGMEM = {
           <li><a href="../adafruit-gfx-bitmap-converter/">Adafruit GFX</a></li>
           <li><a href="../nokia-5110-bitmap-converter/">Nokia 5110</a></li>
           <li><a href="../rgb565-converter/">RGB565 Viewer</a></li>
+          <li><a href="../image-to-rgb565/">Image to RGB565</a></li>
           <li><a href="../image2cpp-alternative/">image2cpp Alternative</a></li>
           <li><a href="../micropython-framebuf-converter/">MicroPython framebuf</a></li>
         </ul>

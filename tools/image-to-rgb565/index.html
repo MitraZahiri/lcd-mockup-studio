@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image to RGB565 Converter — C Array for ST7735, ST7789 &amp; ILI9341 TFT</title>
+    <meta name="description" content="Convert PNG or JPG images to RGB565 uint16_t C arrays for color TFT displays: ST7735, ST7789 and ILI9341 with Adafruit_GFX or TFT_eSPI. Free, runs in your browser." />
+    <meta name="author" content="Mitra Zahiri" />
+    <link rel="canonical" href="https://mitrazahiri.github.io/oled2c/tools/image-to-rgb565/" />
+
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+    <meta name="theme-color" content="#161b22" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OLED2C" />
+    <meta property="og:url" content="https://mitrazahiri.github.io/oled2c/tools/image-to-rgb565/" />
+    <meta property="og:title" content="Image to RGB565 Converter — C Array for ST7735, ST7789 &amp; ILI9341 TFT" />
+    <meta property="og:description" content="Convert PNG or JPG images to RGB565 uint16_t C arrays for color TFT displays: ST7735, ST7789 and ILI9341 with Adafruit_GFX or TFT_eSPI. Free, runs in your browser." />
+    <meta property="og:image" content="https://mitrazahiri.github.io/oled2c/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Image to RGB565 Converter — C Array for ST7735, ST7789 &amp; ILI9341 TFT" />
+    <meta name="twitter:description" content="Convert PNG or JPG images to RGB565 uint16_t C arrays for color TFT displays: ST7735, ST7789 and ILI9341 with Adafruit_GFX or TFT_eSPI. Free, runs in your browser." />
+    <meta name="twitter:image" content="https://mitrazahiri.github.io/oled2c/og-image.png" />
+    <script>
+      window.LCD_ANALYTICS_CONFIG = {"gaMeasurementId":"","goatCounterCode":"mitrazahiri","debug":false};
+    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/oled2c/tools/image-to-rgb565/#app","name":"Image to RGB565 Converter","url":"https://mitrazahiri.github.io/oled2c/tools/image-to-rgb565/","description":"Convert PNG or JPG images to RGB565 uint16_t C arrays for color TFT displays: ST7735, ST7789 and ILI9341 with Adafruit_GFX or TFT_eSPI. Free, runs in your browser.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/oled2c/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OLED2C","item":"https://mitrazahiri.github.io/oled2c/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/oled2c/tools/"},{"@type":"ListItem","position":3,"name":"Image to RGB565 Converter","item":"https://mitrazahiri.github.io/oled2c/tools/image-to-rgb565/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens to transparent pixels?","acceptedAnswer":{"@type":"Answer","text":"They become black, because RGB565 has no transparency."}},{"@type":"Question","name":"Red and blue are swapped on my screen. What now?","acceptedAnswer":{"@type":"Answer","text":"That is a display setting, not the array. Try the other RGB/BGR color order in your library setup."}},{"@type":"Question","name":"Can I turn an RGB565 array back into an image?","acceptedAnswer":{"@type":"Answer","text":"Yes, paste it into the RGB565 viewer."}}]}]}</script>
+    <script type="module" crossorigin src="../../assets/dithering-qFs24-zW.js"></script>
+    <script type="module" crossorigin src="../../assets/landing-BU9bU2mW.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/landing-9tlT8oi4.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../../">OLED<span>2C</span></a>
+        <nav aria-label="Main">
+          <a href="../hex-to-image/">Hex → Image</a>
+          <a href="../image-to-c-array/">Image → C Array</a>
+          <a href="../ssd1306-bitmap-converter/">SSD1306</a>
+          <a href="../">Tools</a>
+          <a href="../../studio/">Studio</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <p class="breadcrumb"><a href="../../">OLED2C</a> › <a href="../">Tools</a> › Image to RGB565 Converter</p>
+      <h1>Image to RGB565 Converter</h1>
+      <p class="lead">Drop an image, choose your TFT screen and copy a <code>uint16_t</code> array. The preview shows the exact colors that are left after the 16-bit conversion.</p>
+<div class="tool" data-tool="image" data-format="rgb565" data-width="128" data-height="160">
+  <label class="drop" data-role="drop">📁 Click, drop or paste (Ctrl+V) an image<input type="file" class="visually-hidden" accept="image/*" data-role="file"></label>
+  <div class="controls">
+    <label>Screen<select data-role="screen"><option value="128x64">SSD1306 OLED · 128 × 64</option><option value="128x32">SSD1306 OLED · 128 × 32</option><option value="84x48">Nokia 5110 · 84 × 48</option><option value="128x160" data-color>ST7735 color TFT · 128 × 160</option><option value="240x240" data-color>ST7789 color TFT · 240 × 240</option><option value="240x320" data-color>ILI9341 color TFT · 240 × 320</option><option value="custom">Custom size</option></select></label>
+    <label data-mono>Style<select data-role="dither"><option value="threshold">Threshold (logos, text)</option><option value="atkinson">Atkinson (photos)</option><option value="floyd-steinberg">Floyd–Steinberg</option><option value="bayer4">Bayer 4×4</option><option value="bayer8">Bayer 8×8</option></select></label>
+    <label>Output<select data-role="format"><option value="adafruit">Adafruit GFX drawBitmap (.h)</option><option value="xbm">U8g2 drawXBMP / XBM (.h)</option><option value="u8g2">Vertical pages / SSD1306 RAM (.h)</option><option value="micropython">MicroPython framebuf (.py)</option><option value="arduino_sketch">Complete Arduino sketch (.ino)</option><option value="rgb565">RGB565 color, for TFT screens (.h)</option></select></label>
+    <label class="inline"><input type="checkbox" data-role="invert"> Invert</label>
+  </div>
+  <details class="more" data-role="more">
+    <summary>More settings</summary>
+    <div class="controls">
+      <label>Width<input type="number" data-role="width" min="1" max="1024"></label>
+      <label>Height<input type="number" data-role="height" min="1" max="1024"></label>
+      <label class="inline"><input type="checkbox" data-role="keep" checked> Keep proportions</label>
+      <label data-mono>Threshold<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
+      <label>Variable name<input type="text" data-role="var" value="bitmap" size="12"></label>
+    </div>
+  </details>
+  <div class="tool-grid">
+    <div>
+      <div class="preview-box"><canvas data-role="preview" aria-label="Preview"></canvas></div>
+      <div class="status" data-role="status" aria-live="polite"></div>
+    </div>
+    <div>
+      <textarea data-role="output" readonly spellcheck="false" aria-label="Generated code"></textarea>
+      <div class="controls">
+        <button type="button" class="btn btn-primary" data-role="copy" data-label="📋 Copy code">📋 Copy code</button>
+        <button type="button" class="btn" data-role="download">⬇ Download file</button>
+        <button type="button" class="btn" data-role="edit" data-mono>✏️ Edit pixels</button>
+      </div>
+    </div>
+  </div>
+</div>
+      <section>
+        <h2>Showing the image with Adafruit_GFX</h2>
+        <pre>#include "bitmap.h"
+
+// after tft.initR(...), tft.init(...) or tft.begin():
+tft.drawRGBBitmap(0, 0, bitmap, BITMAP_WIDTH, BITMAP_HEIGHT);</pre>
+      </section>
+      <section>
+        <h2>Showing the image with TFT_eSPI</h2>
+        <pre>#include "bitmap.h"
+
+tft.setSwapBytes(true);   // without this, the colors are wrong
+tft.pushImage(0, 0, BITMAP_WIDTH, BITMAP_HEIGHT, bitmap);</pre>
+      </section>
+      <section>
+        <h2>How much flash does it need?</h2>
+        <p>RGB565 uses 2 bytes per pixel, 16 times as much as a 1-bit bitmap.</p>
+<table>
+  <thead><tr><th>Size</th><th>Bytes</th></tr></thead>
+  <tbody>
+    <tr><td>32 × 32 icon</td><td>2,048</td></tr>
+    <tr><td>128 × 160 (ST7735)</td><td>40,960</td></tr>
+    <tr><td>240 × 240 (ST7789)</td><td>115,200</td></tr>
+    <tr><td>240 × 320 (ILI9341)</td><td>153,600</td></tr>
+  </tbody>
+</table>
+<p>An Arduino Uno has 32 KB of flash, so it can only hold small color icons. Use an ESP32 or Raspberry Pi Pico for full-screen images.</p>
+      </section>
+      <section class="faq">
+        <h2>Frequently asked questions</h2>
+        <details><summary>What happens to transparent pixels?</summary><p>They become black, because RGB565 has no transparency.</p></details>
+        <details><summary>Red and blue are swapped on my screen. What now?</summary><p>That is a display setting, not the array. Try the other RGB/BGR color order in your library setup.</p></details>
+        <details><summary>Can I turn an RGB565 array back into an image?</summary><p>Yes, paste it into the RGB565 viewer.</p></details>
+      </section>
+      <section class="cta">
+        <h2>Open the full OLED2C editor</h2>
+        <p>Design complete LCD/OLED screens with text, icons and gauges, edit pixels, simulate the display and export C, SVG or PNG.</p>
+        <p><a class="btn btn-primary" href="../../studio/">Launch Studio →</a></p>
+      </section>
+      <section>
+        <h2>Related tools</h2>
+        <ul class="related">
+          <li><a href="../hex-to-image/">Hex to Image</a></li>
+          <li><a href="../c-array-to-image/">C Array to Image</a></li>
+          <li><a href="../byte-array-to-image/">Byte Array to Image</a></li>
+          <li><a href="../image-to-c-array/">Image to C Array</a></li>
+          <li><a href="../image-to-byte-array/">Image to Byte Array</a></li>
+          <li><a href="../ssd1306-bitmap-converter/">SSD1306 Bitmap</a></li>
+          <li><a href="../u8g2-xbm-converter/">U8g2 XBM</a></li>
+          <li><a href="../adafruit-gfx-bitmap-converter/">Adafruit GFX</a></li>
+          <li><a href="../nokia-5110-bitmap-converter/">Nokia 5110</a></li>
+          <li><a href="../rgb565-converter/">RGB565 Viewer</a></li>
+          <li><a href="../image2cpp-alternative/">image2cpp Alternative</a></li>
+          <li><a href="../micropython-framebuf-converter/">MicroPython framebuf</a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Free, open-source and 100% client-side. Your images and code never leave your browser.</p>
+        <p><a href="../../">OLED2C</a> · <a href="https://github.com/MitraZahiri/oled2c">GitHub</a> · <a href="https://buymeacoffee.com/mitra.zahiri">Buy me a coffee</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -66,6 +66,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mitrazahiri.github.io/oled2c/tools/image-to-rgb565/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mitrazahiri.github.io/oled2c/tools/image2cpp-alternative/</loc>
     <lastmod>2026-12-25</lastmod>
     <priority>0.8</priority>
