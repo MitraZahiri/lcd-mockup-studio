@@ -205,3 +205,35 @@ details.panel[open] > summary { margin-bottom: 12px; }
     linear-gradient(90deg, rgba(168, 217, 168, 0.15) var(--line), transparent var(--line));
 }
 
+/* ---------- windows (code export, code to image) on small screens ---------- */
+
+@media (max-width: 1100px) {
+  .canvas-area { position: relative; }
+  .qs-text span { display: none; }
+}
+
+@media (max-width: 900px) {
+  .modal-backdrop { padding: 8px; }
+  .modal-dialog, .hex-modal-dialog { width: 100%; max-width: 100%; max-height: calc(100dvh - 16px); }
+  .modal-body, .hex-modal-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+    overflow-x: hidden;
+  }
+  .modal-header { gap: 8px; }
+  .modal-title { flex-wrap: wrap; min-width: 0; }
+  .modal-title .badge { display: none; }
+  .modal-close { min-width: 44px; min-height: 44px; }
+  .code-export-tabs { overflow-x: auto; }
+  .hex-column-header { flex-wrap: wrap; gap: 8px; }
+  .hex-sample-controls, .hex-zoom-group { flex-wrap: wrap; }
+}
+
+@media (max-width: 900px) {
+  .workspace-header { gap: 8px; }
+  .workspace-actions { gap: 2px; margin-left: auto; }
+  .workspace-actions #zoom-label { display: none; }
+  .overlay-controls { padding: 4px 8px; gap: 6px; }
+  .overlay-controls input[type='range'] { width: 56px; min-width: 0; }
+  .workspace-header:has(.overlay-controls:not([hidden])) #workspace-resolution { display: none; }
+}
