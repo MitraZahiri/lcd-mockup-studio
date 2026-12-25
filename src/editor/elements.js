@@ -19,7 +19,7 @@ export function createElement(type) {
   if (type === 'text') {
     const size = getAdaptiveSize(220, 50)
     const position = getCenterPosition(size.width, size.height)
-    const fontSize = Math.max(8, Math.min(28, Math.round(editorState.display.height * 0.08)))
+    const fontSize = Math.max(Math.min(12, Math.round(editorState.display.height * 0.25)), Math.min(28, Math.round(editorState.display.height * 0.08)))
     element = {
       id: createId(),
       type: 'text',

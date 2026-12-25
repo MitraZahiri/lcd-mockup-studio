@@ -82,8 +82,8 @@ export function initProjectControls({ refreshReference, fitWorkspace, isAnalyzin
 
   newButton.addEventListener('click', () => {
     if (busy || !canReplace() || !confirmReplace()) return
-    replace({ name: 'Untitled Project', display: { width: 800, height: 480, background: '#18211b' },
-      elements: [], reference: null, grid: { enabled: true, snap: true, size: 10 } })
+    replace({ name: 'Untitled Project', display: { width: 128, height: 64, background: '#18211b' },
+      elements: [], reference: null, grid: { enabled: true, snap: true, size: 4 } })
     status.textContent = 'New project'
   })
 

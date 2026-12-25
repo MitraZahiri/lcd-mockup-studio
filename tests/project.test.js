@@ -153,6 +153,6 @@ test('open is atomic, cancelled replacement preserves edits, new resets and save
   nodes.get('#new-project').handlers.click()
   assert.equal(editorState.elements.length, 0)
   assert.equal(editorState.reference.src, null)
-  assert.equal(editorState.display.width, 800)
+  assert.equal(editorState.display.width, 128)
   globalThis.Image = oldImage
 })

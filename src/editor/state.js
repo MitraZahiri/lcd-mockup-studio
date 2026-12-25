@@ -1,7 +1,7 @@
 export const editorState = {
   display: {
-    width: 800,
-    height: 480,
+    width: 128,
+    height: 64,
     background: '#18211b',
   },
 
@@ -22,7 +22,7 @@ export const editorState = {
   grid: {
     enabled: true,
     snap: true,
-    size: 10,
+    size: 4,
   },
 
   overlay: {
