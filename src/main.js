@@ -1,4 +1,5 @@
 import './style.css'
+import './studio.css'
 import { initProjectControls } from './project/projectControls.js'
 import { initPngExport, setBitmapCache } from './export/pngExport.js'
 import { initSvgExport } from './export/svgExport.js'
@@ -66,6 +67,7 @@ import {
 } from './analysis/imageAnalyzer.js'
 
 import { encodeProjectToUrl, decodeProjectFromUrl } from './project/shareUrl.js'
+import { initMenus, initPanelSwitch } from './studioUi.js'
 import { updateHardwareShellDOM } from './editor/deviceShell.js'
 import { startSimulation, stopSimulation, isSimulating } from './editor/simulation.js'
 import { processDithering, generateTelegraphicVectorLines } from './analysis/dithering.js'
@@ -95,115 +97,34 @@ document.querySelector('#app').innerHTML = `
 
       <div class="toolbar">
 
-        <button type="button" id="new-project">
-          New
-        </button>
+        <details class="menu">
+          <summary>File</summary>
+          <div class="menu-items">
+            <button type="button" id="new-project">New</button>
+            <button type="button" id="open-project">Open…</button>
+            <button type="button" id="save-project">Save…</button>
+            <hr>
+            <button type="button" id="shortcuts-button">Keyboard shortcuts</button>
+            <a href="../tools/" id="free-tools-link">All tools</a>
+            <a href="https://buymeacoffee.com/mitra.zahiri" target="_blank" rel="noopener noreferrer" id="buy-me-coffee-btn">Buy me a coffee</a>
+          </div>
+        </details>
 
-        <button type="button" id="open-project">
-          Open
-        </button>
+        <button type="button" class="icon-only" id="undo-button" disabled title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+        <button type="button" class="icon-only" id="redo-button" disabled title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
 
-        <button type="button" id="save-project">
-          Save
-        </button>
+        <div class="toolbar-space"></div>
 
-        <div class="separator"></div>
+        <button type="button" id="share-project" title="Copy a link that contains this project">Share</button>
 
-        <button type="button" id="undo-button" disabled title="Undo (Ctrl+Z)">
-          Undo
-        </button>
-
-        <button type="button" id="redo-button" disabled title="Redo (Ctrl+Shift+Z)">
-          Redo
-        </button>
-
-        <div class="separator"></div>
-
-        <button type="button" id="duplicate-button" disabled title="Duplicate Element (Ctrl+D)">
-          Duplicate
-        </button>
-
-        <button type="button" id="copy-button" disabled title="Copy Element (Ctrl+C)">
-          Copy
-        </button>
-
-        <button type="button" id="paste-button" disabled title="Paste Element (Ctrl+V)">
-          Paste
-        </button>
-
-        <div class="separator"></div>
-
-        <button
-          type="button"
-          class="export-button"
-          id="export-png"
-        >
-          Export PNG
-        </button>
-
-        <button
-          type="button"
-          class="export-button export-svg-button"
-          id="export-svg"
-        >
-          Export SVG
-        </button>
-
-        <button
-          type="button"
-          class="export-button export-c-button"
-          id="export-c"
-          title="Export Code: C / C++, JSON, Hex, Arduino, MicroPython, Base64"
-        >
-          Export Code
-        </button>
-
-        <div class="separator"></div>
-
-        <button
-          type="button"
-          class="share-button"
-          id="share-project"
-          title="Share Project URL (Creates zero-backend permanent link and copies to clipboard)"
-        >
-          🔗 Share
-        </button>
-
-        <div class="separator"></div>
-
-        <button
-          type="button"
-          class="shortcuts-button"
-          id="shortcuts-button"
-          title="Keyboard Shortcuts (?)"
-        >
-          ⌨️ Shortcuts
-        </button>
-
-        <div class="separator"></div>
-
-        <a
-          href="../tools/"
-          class="shortcuts-button"
-          id="free-tools-link"
-          title="Free online tools: hex to image, image to C array, SSD1306 bitmap converter"
-          style="text-decoration: none;"
-        >
-          🧰 Free Tools
-        </a>
-
-        <div class="separator"></div>
-
-        <a
-          href="https://buymeacoffee.com/mitra.zahiri"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="coffee-button"
-          id="buy-me-coffee-btn"
-          title="☕ Buy Me a Coffee — Support Mitra Zahiri's development"
-        >
-          ☕ Buy Me a Coffee
-        </a>
+        <details class="menu menu-right">
+          <summary class="export-button">Export</summary>
+          <div class="menu-items">
+            <button type="button" id="export-c">Code <small>C, Arduino, MicroPython, hex</small></button>
+            <button type="button" id="export-png">PNG image</button>
+            <button type="button" id="export-svg">SVG image</button>
+          </div>
+        </details>
 
       </div>
 
@@ -217,307 +138,12 @@ document.querySelector('#app').innerHTML = `
 
     <aside class="sidebar left-sidebar">
 
-      <section class="panel reference-panel">
-
-        <div class="panel-header">
-
-          <div>
-            <div class="panel-title">
-              REFERENCE
-            </div>
-
-            <div class="panel-subtitle">
-              Original screenshot
-            </div>
-          </div>
-
-          <span class="beta-badge">
-            SOURCE
-          </span>
-
-        </div>
-
-
-        <div
-          class="reference-preview empty"
-          id="reference-preview"
-        >
-
-          <img
-            id="reference-preview-image"
-            alt="Reference"
-            hidden
-          >
-
-          <div
-            class="reference-placeholder"
-            id="reference-placeholder"
-          >
-            <strong>No reference image</strong>
-
-            <span>
-              Upload an LCD, HMI or device
-              screenshot.
-            </span>
-          </div>
-
-        </div>
-
-
-        <input
-          id="reference-file-input"
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          hidden
-        >
-
-
-        <div class="reference-upload-row">
-          <button
-            class="wide-button primary-button"
-            id="upload-reference"
-            type="button"
-          >
-            Upload
-          </button>
-          <div class="sample-dropdown-container">
-            <button
-              class="wide-button secondary-button"
-              id="try-sample-btn"
-              type="button"
-              title="Try built-in LCD sample images"
-            >
-              Try Sample ▾
-            </button>
-            <div class="sample-dropdown-menu" id="sample-dropdown-menu" hidden></div>
-          </div>
-          <button
-            class="wide-button secondary-button"
-            id="reference-from-hex-btn"
-            type="button"
-            title="Import reference from C code or hex byte array"
-          >
-            📥 From Hex
-          </button>
-        </div>
-
-
-        <div
-          class="reference-info"
-          id="reference-info"
-          hidden
-        >
-          <div class="reference-info-meta">
-            <strong id="reference-name">Image</strong>
-            <span id="reference-size"></span>
-          </div>
-          <button
-            class="reference-remove-btn"
-            id="remove-reference"
-            type="button"
-            title="Remove reference image"
-          >
-            ✕ Remove
-          </button>
-        </div>
-
-        <div class="analysis-mode-tabs">
-          <button type="button" class="analysis-mode-tab active" id="tab-mode-lcd" data-mode="lcd" title="Extract text & UI from physical LCD displays">
-            📟 LCD Screen
-          </button>
-          <button type="button" class="analysis-mode-tab" id="tab-mode-dither" data-mode="dither" title="High-fidelity retro telegraph and 1-bit scanline engraving">
-            📡 Telegraph &amp; Photo
-          </button>
-        </div>
-
-        <div class="mode-container-lcd" id="mode-container-lcd">
-          <details
-            class="analysis-options"
-            id="analysis-options-details"
-            style="margin: 8px 0; font-size: 11px;"
-          >
-            <summary style="cursor: pointer; color: #a8d9a8; font-weight: bold; margin-bottom: 6px;">
-              ⚙ Analysis Settings
-            </summary>
-            <div style="display: flex; flex-direction: column; gap: 5px; padding: 6px 8px; background: rgba(0,0,0,0.25); border-radius: 4px; border: 1px solid #334438;">
-              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="opt-detect-text" checked> Text (OCR &amp; 7-Segment)
-              </label>
-              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="opt-detect-frames" checked> Frames &amp; Lines
-              </label>
-              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="opt-detect-badges" checked> Badges &amp; Bars
-              </label>
-              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="opt-detect-circles" checked> Circles &amp; Dots
-              </label>
-              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="opt-detect-symbols" checked> Symbols &amp; Icons
-              </label>
-              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-                <input type="checkbox" id="opt-auto-theme" checked> Auto-Adopt Display Palette
-              </label>
-            </div>
-          </details>
-
-          <button
-            class="wide-button analyze-button"
-            id="analyze-reference"
-            type="button"
-            disabled
-          >
-            ✦ Analyze LCD Screen
-          </button>
-
-          <button
-            class="wide-button secondary-button"
-            id="match-reference-size"
-            type="button"
-            title="Match canvas dimensions to reference image"
-            style="margin-top: 6px; font-size: 11px; padding: 7px 10px;"
-          >
-            📐 Match Screen Size
-          </button>
-        </div>
-
-        <div class="mode-container-dither" id="mode-container-dither" hidden>
-          <div class="dither-settings-box">
-            <div class="dither-field">
-              <label for="dither-algo-select">Engraving &amp; Dither Style:</label>
-              <select id="dither-algo-select" class="sidebar-select">
-                <option value="telegraphic" selected>📡 Telegraph Engraving (Wirephoto) ★</option>
-                <option value="atkinson">🕹️ 1-Bit Dither (Macintosh 1984)</option>
-                <option value="floyd-steinberg">Floyd-Steinberg (Smooth Shading)</option>
-                <option value="bayer4">📰 Halftone Matrix (Bayer 4×4)</option>
-                <option value="bayer8">Bayer 8×8 (Fine Pixel Matrix)</option>
-                <option value="threshold">🖋️ Comic Ink / Stencil</option>
-              </select>
-            </div>
-
-            <!-- Primary Telegraph Settings (shown when telegraphic is active) -->
-            <div id="telegraphic-options-box" class="telegraphic-options-box">
-              <div class="dither-field">
-                <label for="telegraphic-spacing">Scanline Spacing (Density):</label>
-                <select id="telegraphic-spacing" class="sidebar-select">
-                  <option value="2">2 px (Ultra High Detail)</option>
-                  <option value="3">3 px (Fine &amp; Crisp Engraving)</option>
-                  <option value="4" selected>4 px (Classic Telegraph Facsimile - Recommended)</option>
-                  <option value="6">6 px (Retro Wide Scanlines)</option>
-                </select>
-              </div>
-
-              <div class="dither-field">
-                <label for="telegraphic-angle">Scanline Angle:</label>
-                <select id="telegraphic-angle" class="sidebar-select">
-                  <option value="horizontal" selected>Horizontal (0° Classic Wirephoto)</option>
-                  <option value="diagonal">Diagonal (45° Currency Engraving)</option>
-                  <option value="crosshatch">Crosshatch (Dual-Axis Shading)</option>
-                  <option value="vertical">Vertical (90° Raster)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Contrast slider (key control) -->
-            <div class="dither-slider-group">
-              <div class="slider-row">
-                <label for="dither-contrast">Contrast</label>
-                <span id="dither-contrast-val">+25%</span>
-              </div>
-              <input type="range" id="dither-contrast" min="-100" max="100" value="25" step="5">
-            </div>
-
-            <!-- Clean Collapsible for Advanced / Secondary Settings -->
-            <details class="dither-advanced-details" style="font-size: 11px; margin-top: 4px;">
-              <summary style="cursor: pointer; color: #8b949e; font-size: 10px; font-weight: 600; padding: 4px 0;">
-                ⚙ Advanced Settings (Scaling, Threshold, Brightness)
-              </summary>
-              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);">
-                <div class="dither-field">
-                  <label for="dither-target-select">Target Display Size:</label>
-                  <select id="dither-target-select" class="sidebar-select">
-                    <option value="fit" selected>Fit to Current Screen</option>
-                    <option value="proportional">Preserve Photo Aspect Ratio</option>
-                    <option value="avatar">👤 Insert as Corner Avatar</option>
-                    <option value="ssd1306">128 × 64 (OLED / SSD1306)</option>
-                    <option value="badge">250 × 122 (e-Paper Badge)</option>
-                    <option value="nokia">84 × 48 (Nokia 5110)</option>
-                    <option value="smartwatch">128 × 128 (Smartwatch)</option>
-                  </select>
-                </div>
-
-                <div class="dither-field" id="modulation-field">
-                  <label for="telegraphic-modulation">Modulation:</label>
-                  <select id="telegraphic-modulation" class="sidebar-select">
-                    <option value="continuous" selected>Continuous Stroke Weight</option>
-                    <option value="pulse">Morse / Telegraph Pulsed Raster</option>
-                  </select>
-                </div>
-
-                <div class="dither-slider-group" id="max-thickness-group">
-                  <div class="slider-row">
-                    <label for="telegraphic-max-thickness">Max Stroke Thickness</label>
-                    <span id="telegraphic-max-thickness-val">4.5 px</span>
-                  </div>
-                  <input type="range" id="telegraphic-max-thickness" min="2" max="10" value="4.5" step="0.5">
-                </div>
-
-                <div class="dither-slider-group">
-                  <div class="slider-row">
-                    <label for="dither-brightness">Brightness</label>
-                    <span id="dither-brightness-val">0%</span>
-                  </div>
-                  <input type="range" id="dither-brightness" min="-100" max="100" value="0" step="5">
-                </div>
-
-                <div class="dither-slider-group" id="threshold-slider-group">
-                  <div class="slider-row">
-                    <label for="dither-threshold">Threshold</label>
-                    <span id="dither-threshold-val">128</span>
-                  </div>
-                  <input type="range" id="dither-threshold" min="30" max="225" value="128" step="1">
-                </div>
-
-                <div class="dither-checkbox-row">
-                  <label>
-                    <input type="checkbox" id="dither-invert"> Invert Colors (Negative)
-                  </label>
-                </div>
-              </div>
-            </details>
-          </div>
-
-          <!-- Hero Action Button - Standalone & Spacious -->
-          <button
-            class="wide-button dither-action-btn"
-            id="apply-dither-button"
-            type="button"
-            disabled
-          >
-            📡 Generate Telegraph Engraving
-          </button>
-        </div>
-
-        <div
-          class="analysis-message"
-          id="analysis-message"
-          hidden
-        ></div>
-
-        <div
-          class="reference-actions"
-          id="reference-actions"
-          hidden
-          style="display: none;"
-        ></div>
-
-      </section>
 
 
       <section class="panel">
 
         <div class="panel-title">
-          ELEMENTS
+          ADD
         </div>
 
         <div class="element-grid">
@@ -588,11 +214,11 @@ document.querySelector('#app').innerHTML = `
             title="Upload custom PNG image, logo or icon as a canvas layer"
           >
             <span class="element-icon">
-              🖼️
+              ▨
             </span>
 
             <span>
-              Image / Logo
+              Image
             </span>
           </button>
 
@@ -603,7 +229,7 @@ document.querySelector('#app').innerHTML = `
             title="Insert LCD Icon / Symbol (⚡, ★, ♥, ⚙️)"
           >
             <span class="element-icon">
-              ⚡
+              ★
             </span>
 
             <span>
@@ -611,6 +237,22 @@ document.querySelector('#app').innerHTML = `
             </span>
           </button>
 
+          <button class="element-card" data-stencil-type="battery" type="button" title="Insert Battery Indicator (Frame + Terminal + Bars)">
+            <span class="element-icon">▥</span>
+            <span>Battery</span>
+          </button>
+          <button class="element-card" data-stencil-type="progress" type="button" title="Insert Progress Bar with Frame & Fill">
+            <span class="element-icon">▬</span>
+            <span>Progress</span>
+          </button>
+          <button class="element-card" data-stencil-type="badge" type="button" title="Insert Status Badge / Button">
+            <span class="element-icon">▣</span>
+            <span>Badge</span>
+          </button>
+          <button class="element-card" data-stencil-type="gauge" type="button" title="Insert Numeric Gauge Box Readout">
+            <span class="element-icon">12</span>
+            <span>Gauge</span>
+          </button>
         </div>
 
         <input
@@ -619,29 +261,6 @@ document.querySelector('#app').innerHTML = `
           accept="image/png,image/jpeg,image/svg+xml,image/webp,image/gif"
           hidden
         >
-
-        <div class="panel-subtitle" style="margin-top: 14px; margin-bottom: 8px; font-size: 11px; font-weight: 700; color: #8fa394; text-transform: uppercase; letter-spacing: 0.5px;">
-          LCD Stencils
-        </div>
-
-        <div class="element-grid stencil-grid">
-          <button class="element-card" data-stencil-type="battery" type="button" title="Insert Battery Indicator (Frame + Terminal + Bars)">
-            <span class="element-icon">🔋</span>
-            <span>Battery</span>
-          </button>
-          <button class="element-card" data-stencil-type="progress" type="button" title="Insert Progress Bar with Frame & Fill">
-            <span class="element-icon">📊</span>
-            <span>Progress</span>
-          </button>
-          <button class="element-card" data-stencil-type="badge" type="button" title="Insert Status Badge / Button">
-            <span class="element-icon">🏷️</span>
-            <span>Badge</span>
-          </button>
-          <button class="element-card" data-stencil-type="gauge" type="button" title="Insert Numeric Gauge Box Readout">
-            <span class="element-icon">🔢</span>
-            <span>Gauge</span>
-          </button>
-        </div>
 
       </section>
 
@@ -677,6 +296,283 @@ document.querySelector('#app').innerHTML = `
 
       </section>
 
+      <details class="panel reference-panel" id="reference-panel">
+        <summary class="panel-title">START FROM A PHOTO</summary>
+
+
+        <div
+          class="reference-preview empty"
+          id="reference-preview"
+        >
+
+          <img
+            id="reference-preview-image"
+            alt="Reference"
+            hidden
+          >
+
+          <div
+            class="reference-placeholder"
+            id="reference-placeholder"
+          >
+            <strong>No photo yet</strong>
+
+            <span>
+              Upload or paste a photo of a screen, or any picture.
+            </span>
+          </div>
+
+        </div>
+
+
+        <input
+          id="reference-file-input"
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          hidden
+        >
+
+
+        <div class="reference-upload-row">
+          <button
+            class="wide-button primary-button"
+            id="upload-reference"
+            type="button"
+          >
+            Upload
+          </button>
+          <div class="sample-dropdown-container">
+            <button
+              class="wide-button secondary-button"
+              id="try-sample-btn"
+              type="button"
+              title="Try built-in LCD sample images"
+            >
+              Try Sample ▾
+            </button>
+            <div class="sample-dropdown-menu" id="sample-dropdown-menu" hidden></div>
+          </div>
+          <button
+            class="wide-button secondary-button"
+            id="reference-from-hex-btn"
+            type="button"
+            title="Import reference from C code or hex byte array"
+          >
+            From code
+          </button>
+        </div>
+
+
+        <div
+          class="reference-info"
+          id="reference-info"
+          hidden
+        >
+          <div class="reference-info-meta">
+            <strong id="reference-name">Image</strong>
+            <span id="reference-size"></span>
+          </div>
+          <button
+            class="reference-remove-btn"
+            id="remove-reference"
+            type="button"
+            title="Remove reference image"
+          >
+            ✕ Remove
+          </button>
+        </div>
+
+        <div class="analysis-mode-tabs">
+          <button type="button" class="analysis-mode-tab active" id="tab-mode-lcd" data-mode="lcd" title="Extract text & UI from physical LCD displays">
+            Read a screen
+          </button>
+          <button type="button" class="analysis-mode-tab" id="tab-mode-dither" data-mode="dither" title="High-fidelity retro telegraph and 1-bit scanline engraving">
+            Photo effect
+          </button>
+        </div>
+
+        <div class="mode-container-lcd" id="mode-container-lcd">
+          <details
+            class="analysis-options"
+            id="analysis-options-details"
+            style="margin: 8px 0; font-size: 11px;"
+          >
+            <summary style="cursor: pointer; color: #a8d9a8; font-weight: bold; margin-bottom: 6px;">
+              What to look for
+            </summary>
+            <div style="display: flex; flex-direction: column; gap: 5px; padding: 6px 8px; background: rgba(0,0,0,0.25); border-radius: 4px; border: 1px solid #334438;">
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="opt-detect-text" checked> Text (OCR &amp; 7-Segment)
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="opt-detect-frames" checked> Frames &amp; Lines
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="opt-detect-badges" checked> Badges &amp; Bars
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="opt-detect-circles" checked> Circles &amp; Dots
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="opt-detect-symbols" checked> Symbols &amp; Icons
+              </label>
+              <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                <input type="checkbox" id="opt-auto-theme" checked> Auto-Adopt Display Palette
+              </label>
+          <button
+            class="wide-button secondary-button"
+            id="match-reference-size"
+            type="button"
+            title="Match canvas dimensions to reference image"
+            style="margin-top: 6px; font-size: 11px; padding: 7px 10px;"
+          >
+            Match screen size to photo
+          </button>
+            </div>
+          </details>
+
+          <button
+            class="wide-button analyze-button"
+            id="analyze-reference"
+            type="button"
+            disabled
+          >
+            Turn into elements
+          </button>
+        </div>
+
+        <div class="mode-container-dither" id="mode-container-dither" hidden>
+          <div class="dither-settings-box">
+            <div class="dither-field">
+              <label for="dither-algo-select">Engraving &amp; Dither Style:</label>
+              <select id="dither-algo-select" class="sidebar-select">
+                <option value="telegraphic" selected>📡 Telegraph Engraving (Wirephoto) ★</option>
+                <option value="atkinson">🕹️ 1-Bit Dither (Macintosh 1984)</option>
+                <option value="floyd-steinberg">Floyd-Steinberg (Smooth Shading)</option>
+                <option value="bayer4">📰 Halftone Matrix (Bayer 4×4)</option>
+                <option value="bayer8">Bayer 8×8 (Fine Pixel Matrix)</option>
+                <option value="threshold">🖋️ Comic Ink / Stencil</option>
+              </select>
+            </div>
+
+            <!-- Contrast slider (key control) -->
+            <div class="dither-slider-group">
+              <div class="slider-row">
+                <label for="dither-contrast">Contrast</label>
+                <span id="dither-contrast-val">+25%</span>
+              </div>
+              <input type="range" id="dither-contrast" min="-100" max="100" value="25" step="5">
+            </div>
+
+            <!-- Clean Collapsible for Advanced / Secondary Settings -->
+            <details class="dither-advanced-details" style="font-size: 11px; margin-top: 4px;">
+              <summary style="cursor: pointer; color: #8b949e; font-size: 10px; font-weight: 600; padding: 4px 0;">
+                More settings
+              </summary>
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,0.08);">
+            <!-- Primary Telegraph Settings (shown when telegraphic is active) -->
+            <div id="telegraphic-options-box" class="telegraphic-options-box">
+              <div class="dither-field">
+                <label for="telegraphic-spacing">Scanline Spacing (Density):</label>
+                <select id="telegraphic-spacing" class="sidebar-select">
+                  <option value="2">2 px (Ultra High Detail)</option>
+                  <option value="3">3 px (Fine &amp; Crisp Engraving)</option>
+                  <option value="4" selected>4 px (Classic Telegraph Facsimile - Recommended)</option>
+                  <option value="6">6 px (Retro Wide Scanlines)</option>
+                </select>
+              </div>
+
+              <div class="dither-field">
+                <label for="telegraphic-angle">Scanline Angle:</label>
+                <select id="telegraphic-angle" class="sidebar-select">
+                  <option value="horizontal" selected>Horizontal (0° Classic Wirephoto)</option>
+                  <option value="diagonal">Diagonal (45° Currency Engraving)</option>
+                  <option value="crosshatch">Crosshatch (Dual-Axis Shading)</option>
+                  <option value="vertical">Vertical (90° Raster)</option>
+                </select>
+              </div>
+            </div>
+
+                <div class="dither-field">
+                  <label for="dither-target-select">Target Display Size:</label>
+                  <select id="dither-target-select" class="sidebar-select">
+                    <option value="fit" selected>Fit to Current Screen</option>
+                    <option value="proportional">Preserve Photo Aspect Ratio</option>
+                    <option value="avatar">👤 Insert as Corner Avatar</option>
+                    <option value="ssd1306">128 × 64 (OLED / SSD1306)</option>
+                    <option value="badge">250 × 122 (e-Paper Badge)</option>
+                    <option value="nokia">84 × 48 (Nokia 5110)</option>
+                    <option value="smartwatch">128 × 128 (Smartwatch)</option>
+                  </select>
+                </div>
+
+                <div class="dither-field" id="modulation-field">
+                  <label for="telegraphic-modulation">Modulation:</label>
+                  <select id="telegraphic-modulation" class="sidebar-select">
+                    <option value="continuous" selected>Continuous Stroke Weight</option>
+                    <option value="pulse">Morse / Telegraph Pulsed Raster</option>
+                  </select>
+                </div>
+
+                <div class="dither-slider-group" id="max-thickness-group">
+                  <div class="slider-row">
+                    <label for="telegraphic-max-thickness">Max Stroke Thickness</label>
+                    <span id="telegraphic-max-thickness-val">4.5 px</span>
+                  </div>
+                  <input type="range" id="telegraphic-max-thickness" min="2" max="10" value="4.5" step="0.5">
+                </div>
+
+                <div class="dither-slider-group">
+                  <div class="slider-row">
+                    <label for="dither-brightness">Brightness</label>
+                    <span id="dither-brightness-val">0%</span>
+                  </div>
+                  <input type="range" id="dither-brightness" min="-100" max="100" value="0" step="5">
+                </div>
+
+                <div class="dither-slider-group" id="threshold-slider-group">
+                  <div class="slider-row">
+                    <label for="dither-threshold">Threshold</label>
+                    <span id="dither-threshold-val">128</span>
+                  </div>
+                  <input type="range" id="dither-threshold" min="30" max="225" value="128" step="1">
+                </div>
+
+                <div class="dither-checkbox-row">
+                  <label>
+                    <input type="checkbox" id="dither-invert"> Invert Colors (Negative)
+                  </label>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Hero Action Button - Standalone & Spacious -->
+          <button
+            class="wide-button dither-action-btn"
+            id="apply-dither-button"
+            type="button"
+            disabled
+          >
+            Apply effect
+          </button>
+        </div>
+
+        <div
+          class="analysis-message"
+          id="analysis-message"
+          hidden
+        ></div>
+
+        <div
+          class="reference-actions"
+          id="reference-actions"
+          hidden
+          style="display: none;"
+        ></div>
+
+      </details>
+
     </aside>
 
 
@@ -689,10 +585,6 @@ document.querySelector('#app').innerHTML = `
       <div class="workspace-header">
 
         <div>
-
-          <strong>
-            Editable Mockup
-          </strong>
 
           <span
             id="workspace-resolution"
@@ -711,25 +603,16 @@ document.querySelector('#app').innerHTML = `
             <input type="range" id="overlay-opacity" min="0.05" max="1" step="0.05" value="0.4" title="Overlay Opacity">
           </div>
 
-          <button
-            id="toggle-hardware-shell"
-            type="button"
-            class="workspace-toggle-btn"
-            title="Toggle Realistic Physical Hardware Breakout PCB & Pins"
-          >
-            🔘 Hardware Shell
-          </button>
-
-          <button
-            id="toggle-simulation"
-            type="button"
-            class="workspace-toggle-btn simulation-btn"
-            title="Live Hardware Simulation (Animate clock, battery & telemetry)"
-          >
-            ▶ Live Preview
-          </button>
-
-          <div class="separator"></div>
+          <details class="menu menu-right">
+            <summary>View</summary>
+            <div class="menu-items">
+              <label><input id="grid-toggle" type="checkbox" checked> Grid</label>
+              <label><input id="snap-toggle" type="checkbox" checked> Snap to grid</label>
+              <hr>
+              <button type="button" id="toggle-simulation" class="workspace-toggle-btn simulation-btn" title="Animates clocks, batteries and numbers">▶ Live Preview</button>
+              <button type="button" id="toggle-hardware-shell" class="workspace-toggle-btn" title="Shows the display on its circuit board">Circuit board</button>
+            </div>
+          </details>
 
           <button
             id="fit-workspace"
@@ -741,6 +624,7 @@ document.querySelector('#app').innerHTML = `
           <button
             id="zoom-out"
             type="button"
+            aria-label="Zoom out"
           >
             −
           </button>
@@ -755,6 +639,7 @@ document.querySelector('#app').innerHTML = `
           <button
             id="zoom-in"
             type="button"
+            aria-label="Zoom in"
           >
             +
           </button>
@@ -780,9 +665,8 @@ document.querySelector('#app').innerHTML = `
         <div class="canvas-quickstart" id="canvas-quickstart">
           <div class="quickstart-card">
             <div class="quickstart-title">
-              <span class="quickstart-tag">⚡ 1-CLICK QUICKSTART</span>
-              <h2>Start with a Real Embedded Display</h2>
-              <p>Select a pre-built embedded screen or drop any photo / screenshot:</p>
+              <h2>Start with an example</h2>
+              <p>Or add your own text and shapes from the panel.</p>
             </div>
             <div class="quickstart-grid">
               <button class="quickstart-card-btn" type="button" data-sample-id="controller">
@@ -807,17 +691,18 @@ document.querySelector('#app').innerHTML = `
                 </div>
               </button>
             </div>
-            <div class="quickstart-hints">
-              <span>📋 Press <kbd>Ctrl</kbd> + <kbd>V</kbd> to paste screenshot</span>
-              <span>•</span>
-              <span>📁 Drag & drop PNG / JPG anywhere</span>
-            </div>
           </div>
         </div>
 
       </div>
 
     </main>
+
+
+    <div class="panel-switch" role="group" aria-label="Panels">
+      <button type="button" data-panel="left" aria-pressed="true">Add</button>
+      <button type="button" data-panel="right" aria-pressed="false">Properties</button>
+    </div>
 
 
     <!-- ============================================= -->
@@ -832,7 +717,38 @@ document.querySelector('#app').innerHTML = `
           DISPLAY
         </div>
 
+        <label class="field preset-field">
+          <span>
+            Screen
+          </span>
+          <select id="hardware-preset-select">
+            <option value="">Custom size</option>
+            <option value="ssd1306-128x64">SSD1306 128 × 64 (0.96" OLED)</option>
+            <option value="ssd1306-128x32">SSD1306 128 × 32 (0.91" OLED)</option>
+            <option value="st7920-128x64">ST7920 128 × 64 (Graphic LCD)</option>
+            <option value="nokia-84x48">PCD8544 84 × 48 (Nokia 5110)</option>
+            <option value="hd44780-16x2">HD44780 16 × 2 (Character LCD)</option>
+            <option value="st7789-240x240">ST7789 240 × 240 (Square IPS)</option>
+          </select>
+        </label>
 
+        <label class="field preset-field">
+          <span>
+            Colors
+          </span>
+          <select id="lcd-preset-select">
+            <option value="">Custom colors</option>
+            <option value="emerald">Dark Emerald (Default)</option>
+            <option value="nokia">Nokia 5110 Matrix</option>
+            <option value="stn-blue">Blue STN LCD</option>
+            <option value="amber">Industrial Amber</option>
+            <option value="oled-cyan">OLED Cyan</option>
+            <option value="gray-lcd">Classic Gray LCD</option>
+          </select>
+        </label>
+
+        <details class="more-fields" id="display-custom">
+          <summary>Custom size and background</summary>
         <div class="field-row">
 
           <label class="field">
@@ -889,49 +805,7 @@ document.querySelector('#app').innerHTML = `
           </div>
 
         </label>
- 
-        <label class="field preset-field">
-          <span>
-            Target Hardware Display
-          </span>
-          <select id="hardware-preset-select">
-            <option value="">Custom Dimensions</option>
-            <option value="ssd1306-128x64">SSD1306 128 × 64 (0.96" OLED)</option>
-            <option value="ssd1306-128x32">SSD1306 128 × 32 (0.91" OLED)</option>
-            <option value="st7920-128x64">ST7920 128 × 64 (Graphic LCD)</option>
-            <option value="nokia-84x48">PCD8544 84 × 48 (Nokia 5110)</option>
-            <option value="hd44780-16x2">HD44780 16 × 2 (Character LCD)</option>
-            <option value="st7789-240x240">ST7789 240 × 240 (Square IPS)</option>
-          </select>
-        </label>
-
-        <label class="field preset-field">
-          <span>
-            LCD Palette Preset
-          </span>
-          <select id="lcd-preset-select">
-            <option value="">Custom / Manual</option>
-            <option value="emerald">Dark Emerald (Default)</option>
-            <option value="nokia">Nokia 5110 Matrix</option>
-            <option value="stn-blue">Blue STN LCD</option>
-            <option value="amber">Industrial Amber</option>
-            <option value="oled-cyan">OLED Cyan</option>
-            <option value="gray-lcd">Classic Gray LCD</option>
-          </select>
-        </label>
-
-
-        <div class="document-summary">
-
-          <span>
-            Orientation
-          </span>
-
-          <strong
-            id="display-orientation"
-          ></strong>
-
-        </div>
+        </details>
 
       </section>
 
@@ -1313,43 +1187,9 @@ document.querySelector('#app').innerHTML = `
         <span id="project-status" role="status" aria-live="polite"></span>
 
         <span
-          id="status-resolution"
-        ></span>
-
-        <span
-          id="status-orientation"
-        ></span>
-
-        <span
           id="status-coords"
           style="font-family: monospace; font-size: 11px; margin-left: 12px; color: #8fa394;"
         ></span>
-
-      </div>
-
-
-      <div class="status-right">
-
-        <label>
-          <input
-            id="grid-toggle"
-            type="checkbox"
-            checked
-          >
-
-          Grid
-        </label>
-
-
-        <label>
-          <input
-            id="snap-toggle"
-            type="checkbox"
-            checked
-          >
-
-          Snap
-        </label>
 
       </div>
 
@@ -1843,21 +1683,6 @@ const displayBackgroundText =
     '#display-background-text',
   )
 
-const displayOrientation =
-  document.querySelector(
-    '#display-orientation',
-  )
-
-const statusResolution =
-  document.querySelector(
-    '#status-resolution',
-  )
-
-const statusOrientation =
-  document.querySelector(
-    '#status-orientation',
-  )
-
 const layersList =
   document.querySelector(
     '#layers-list',
@@ -1999,9 +1824,6 @@ const snapToggle =
 const undoButton = document.querySelector('#undo-button')
 const redoButton = document.querySelector('#redo-button')
 
-const duplicateButton = document.querySelector('#duplicate-button')
-const copyButton = document.querySelector('#copy-button')
-const pasteButton = document.querySelector('#paste-button')
 const duplicateElementBtn = document.querySelector('#duplicate-element')
 
 const overlayControls = document.querySelector('#overlay-controls')
@@ -2027,13 +1849,9 @@ const distributeVBtn = document.querySelector('#distribute-v')
 
 function updateActionButtons() {
   const hasSelection = Boolean(editorState.selectedId)
-  const hasClipboard = Boolean(getClipboard())
   const hasEnoughForDistribution = editorState.elements.length >= 3
 
-  if (duplicateButton) duplicateButton.disabled = !hasSelection
   if (duplicateElementBtn) duplicateElementBtn.disabled = !hasSelection
-  if (copyButton) copyButton.disabled = !hasSelection
-  if (pasteButton) pasteButton.disabled = !hasClipboard
 
   if (layerToFrontBtn) layerToFrontBtn.disabled = !hasSelection
   if (layerMoveUpBtn) layerMoveUpBtn.disabled = !hasSelection
@@ -2076,24 +1894,7 @@ function handleDuplicate() {
   }
 }
 
-if (duplicateButton) duplicateButton.addEventListener('click', handleDuplicate)
 if (duplicateElementBtn) duplicateElementBtn.addEventListener('click', handleDuplicate)
-
-if (copyButton) {
-  copyButton.addEventListener('click', () => {
-    const selected = getSelectedElement()
-    if (selected) {
-      copyElement(selected.id)
-      updateActionButtons()
-    }
-  })
-}
-
-if (pasteButton) {
-  pasteButton.addEventListener('click', () => {
-    pasteElement()
-  })
-}
 
 if (overlayToggle) {
   overlayToggle.addEventListener('change', () => {
@@ -2267,6 +2068,10 @@ function refreshReferenceInterface() {
   if (hasReference) referencePreviewImage.src = ref.src
   else referencePreviewImage.removeAttribute('src')
   referencePreviewImage.hidden = !hasReference
+  // Open the section once when a photo arrives; after that the user decides
+  if (hasReference && referencePlaceholder.hidden === false) {
+    document.querySelector('#reference-panel').open = true
+  }
   referencePlaceholder.hidden = hasReference
   referencePreview.classList.toggle('empty', !hasReference)
   if (referenceInfo) {
@@ -2290,6 +2095,7 @@ async function applyReference(loadPromise) {
   try {
     if (analysisMessage) analysisMessage.hidden = true
     const result = await loadPromise
+    document.querySelector('#reference-panel').open = true
     referencePreviewImage.src = result.src
     referencePreviewImage.hidden = false
     referencePlaceholder.hidden = true
@@ -2630,7 +2436,7 @@ displayBackgroundInput.addEventListener(
 // ======================================================
 
 function fitCanvasToWorkspace() {
-  const padding = 100
+  const padding = canvasArea.clientWidth < 600 ? 48 : 100
 
   const availableWidth =
     Math.max(
@@ -3610,11 +3416,6 @@ function updateInterface() {
   const height =
     editorState.display.height
 
-  const orientation =
-    width >= height
-      ? 'Landscape'
-      : 'Portrait'
-
   displayWidthInput.value =
     width
 
@@ -3628,17 +3429,8 @@ function updateInterface() {
     editorState.display.background
       .toUpperCase()
 
-  displayOrientation.textContent =
-    orientation
-
   workspaceResolution.textContent =
     `${width} × ${height} px`
-
-  statusResolution.textContent =
-    `${width} × ${height} px`
-
-  statusOrientation.textContent =
-    orientation
 
   zoomLabel.textContent =
     `${Math.round(
@@ -3665,6 +3457,12 @@ function updateInterface() {
   if (quickstartContainer) {
     const hasContent = editorState.elements.length > 0 || Boolean(editorState.reference.src)
     quickstartContainer.hidden = hasContent
+  }
+
+  if (lcdPresetSelect) {
+    lcdPresetSelect.value = Object.keys(LCD_PRESETS).find(
+      (k) => LCD_PRESETS[k].background === editorState.display.background.toLowerCase()
+    ) || ''
   }
 
   const hardwarePresetSelect = document.querySelector('#hardware-preset-select')
@@ -3812,6 +3610,7 @@ function initHardwarePresets() {
     const val = select.value
     if (val && HARDWARE_PRESETS[val]) {
       applyHardwarePreset(val)
+      fitCanvasToWorkspace()
       const p = HARDWARE_PRESETS[val]
       trackEvent('preset_apply', { name: val, title: p.name })
       showToast(`Target display set to ${p.name}`, 'info')
@@ -3867,6 +3666,8 @@ function initQuickstart() {
   })
 }
 
+initMenus()
+initPanelSwitch({ subscribe, getSelectedId: () => editorState.selectedId, onLayout: fitCanvasToWorkspace })
 initHardwarePresets()
 initShortcutsModal()
 initQuickstart()
@@ -3935,7 +3736,7 @@ function initSimulationControls() {
         renderCanvas()
       })
       if (started) {
-        simBtn.innerHTML = '⏸ Stop Sim'
+        simBtn.innerHTML = '⏸ Stop preview'
         simBtn.classList.add('active')
         document.querySelector('.workspace')?.classList.add('simulating')
         showToast('▶ Live simulation running (clock & telemetry active)', 'info')
@@ -4032,11 +3833,6 @@ function initDitheringStudio() {
     if (modField) modField.hidden = !isTele
     if (maxTGroup) maxTGroup.hidden = !isTele
     if (threshGroup) threshGroup.hidden = isTele
-    if (applyDitherBtn) {
-      applyDitherBtn.textContent = isTele
-        ? '📡 Generate Telegraph Engraving'
-        : '✨ Generate 1-Bit Dither'
-    }
   }
 
   algoSelect?.addEventListener('change', updateAlgoUi)

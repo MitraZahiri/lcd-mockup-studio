@@ -1,0 +1,137 @@
+/* Studio layout: menus, closed sections and the phone view. Colors follow style.css. */
+
+[hidden] { display: none !important; }
+
+.studio :focus-visible { outline: 2px solid #8be28b; outline-offset: 2px; }
+
+/* ---------- top bar ---------- */
+
+.topbar { gap: 24px; }
+.toolbar { flex: 1; min-width: 0; }
+.toolbar-space { flex: 1; }
+.toolbar .icon-only { font-size: 18px; line-height: 1; min-width: 36px; }
+
+.menu { position: relative; }
+
+.menu > summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+.menu > summary::-webkit-details-marker { display: none; }
+.menu > summary::after { content: '▾'; margin-left: 6px; font-size: 10px; }
+.menu > summary:hover,
+.menu[open] > summary { background: #252b32; border-color: #333b45; }
+.menu > summary.export-button:hover,
+.menu[open] > summary.export-button { filter: brightness(1.08); }
+
+.menu-items {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 200;
+  min-width: 220px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  background: #1c2229;
+  border: 1px solid #3a434d;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.menu-right .menu-items { left: auto; right: 0; }
+
+.menu-items hr { width: 100%; margin: 6px 0; border: 0; border-top: 1px solid #303740; }
+
+.menu .menu-items button,
+.menu .menu-items a,
+.menu .menu-items label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  color: #e8edf2;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu .menu-items button { justify-content: flex-start; }
+.menu .menu-items small { color: #9aa5b1; }
+.menu .menu-items button:hover,
+.menu .menu-items a:hover,
+.menu .menu-items label:hover { background: #2a323a; }
+.menu .menu-items .active { color: #8be28b; }
+
+.workspace-actions { align-items: center; }
+.workspace-actions .menu > summary { font-size: 12px; color: #c3ccd6; padding: 6px 10px; }
+.workspace-header #workspace-resolution { color: #c3ccd6; font-size: 12px; }
+
+/* ---------- side panels ---------- */
+
+.panel-title,
+.layers-empty,
+.properties-empty { color: #9aa5b1; }
+
+.left-sidebar .element-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.element-card { min-height: 60px; font-size: 12px; }
+.element-icon { font-size: 19px; line-height: 1; }
+.layers-panel { min-height: 0; }
+
+details.panel > summary,
+.more-fields > summary { cursor: pointer; }
+details.panel > summary { margin: 0; }
+details.panel[open] > summary { margin-bottom: 12px; }
+.more-fields > summary { padding: 6px 0; color: #9aa5b1; font-size: 12px; }
+
+.quickstart-card { padding: 20px; }
+
+/* ---------- canvas: same handle and line size at every zoom level ---------- */
+
+.studio { color-scheme: dark; }
+
+.canvas-element.selected { outline-width: calc(1.5px / var(--view-scale, 1)); outline-offset: calc(1px / var(--view-scale, 1)); }
+
+.resize-handle {
+  --size: calc(9px / var(--view-scale, 1));
+  --out: calc(var(--size) / -2);
+  --mid: calc(50% - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  border-width: calc(1px / var(--view-scale, 1));
+}
+
+.handle-nw, .handle-n, .handle-ne { top: var(--out); }
+.handle-sw, .handle-s, .handle-se { bottom: var(--out); }
+.handle-nw, .handle-w, .handle-sw { left: var(--out); }
+.handle-ne, .handle-e, .handle-se { right: var(--out); }
+.handle-n, .handle-s { left: var(--mid); }
+.handle-e, .handle-w { top: var(--mid); }
+
+/* ---------- controls that only make sense with a selection ---------- */
+
+.layer-actions:not(:has(button:enabled)),
+#distribute-h:disabled,
+#distribute-v:disabled { display: none; }
+
+}
+
+.display-canvas.grid-enabled {
+  --line: calc(1px / var(--view-scale, 1));
+  background-image:
+    linear-gradient(rgba(168, 217, 168, 0.15) var(--line), transparent var(--line)),
+    linear-gradient(90deg, rgba(168, 217, 168, 0.15) var(--line), transparent var(--line));
+}
+
