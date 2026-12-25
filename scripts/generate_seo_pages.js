@@ -7,6 +7,7 @@ import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PAGES, SITE_URL } from './seo-pages.data.js'
+import { esc, toolHtml } from './tool-html.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TOOLS_DIR = join(ROOT, 'tools')
@@ -37,31 +38,6 @@ const UI = {
     related: 'Related tools',
     faq: 'Frequently asked questions',
     footer: 'Free, open-source and 100% client-side. Your images and code never leave your browser.',
-    hex: {
-      input: 'Hex bytes / C array',
-      format: 'Byte format',
-      width: 'Width',
-      height: 'Height',
-      lock: 'Auto height',
-      invert: 'Invert',
-      detect: 'Auto-detect size',
-      clear: 'Clear',
-      download: '⬇ Download PNG',
-      open: 'Open in full editor →',
-    },
-    image: {
-      drop: '📁 Click, drop or paste (Ctrl+V) an image',
-      width: 'Width',
-      height: 'Height',
-      keep: 'Keep aspect',
-      dither: 'Dithering',
-      threshold: 'Threshold',
-      invert: 'Invert',
-      format: 'Output',
-      var: 'Variable name',
-      copy: '📋 Copy code',
-      download: '⬇ Download file',
-    },
   },
   tr: {
     home: 'Stüdyo',
@@ -73,121 +49,11 @@ const UI = {
     related: 'İlgili araçlar',
     faq: 'Sıkça sorulan sorular',
     footer: 'Ücretsiz, açık kaynak ve tamamen tarayıcıda çalışır. Resimleriniz ve kodunuz cihazınızdan çıkmaz.',
-    hex: {
-      input: 'Hex baytları / C dizisi',
-      format: 'Bayt formatı',
-      width: 'Genişlik',
-      height: 'Yükseklik',
-      lock: 'Otomatik yükseklik',
-      invert: 'Ters çevir',
-      detect: 'Boyutu algıla',
-      clear: 'Temizle',
-      download: '⬇ PNG indir',
-      open: 'Tam editörde aç →',
-    },
-    image: {
-      drop: '📁 Resim seçin, sürükleyin veya yapıştırın (Ctrl+V)',
-      width: 'Genişlik',
-      height: 'Yükseklik',
-      keep: 'Oranı koru',
-      dither: 'Dithering',
-      threshold: 'Eşik',
-      invert: 'Ters çevir',
-      format: 'Çıktı',
-      var: 'Değişken adı',
-      copy: '📋 Kodu kopyala',
-      download: '⬇ Dosyayı indir',
-    },
   },
 }
 
-const HEX_FORMATS = [
-  ['adafruit', 'Adafruit GFX (horizontal, MSB first)'],
-  ['xbm', 'XBM / U8g2 (horizontal, LSB first)'],
-  ['u8g2', 'Vertical pages (SSD1306, LSB = top)'],
-  ['vertical_msb', 'Vertical, MSB first'],
-  ['rgb565_be', 'RGB565 color (big-endian)'],
-  ['rgb565_le', 'RGB565 color (little-endian)'],
-  ['gray8', 'Grayscale (1 byte per pixel)'],
-]
-
-const IMAGE_FORMATS = [
-  ['adafruit', 'Adafruit GFX drawBitmap (.h)'],
-  ['xbm', 'U8g2 drawXBMP / XBM (.h)'],
-  ['u8g2', 'Vertical pages / SSD1306 RAM (.h)'],
-  ['micropython', 'MicroPython framebuf (.py)'],
-  ['arduino_sketch', 'Complete Arduino sketch (.ino)'],
-]
-
-const DITHERS = [
-  ['threshold', 'Threshold (logos, text)'],
-  ['atkinson', 'Atkinson (photos)'],
-  ['floyd-steinberg', 'Floyd–Steinberg'],
-  ['bayer4', 'Bayer 4×4'],
-  ['bayer8', 'Bayer 8×8'],
-]
-
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const stripTags = (s) => s.replace(/<[^>]+>/g, '')
 const pageUrl = (slug) => `${SITE_URL}tools/${slug}/`
-const options = (list) => list.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')
-
-function hexToolHtml(page, t) {
-  return `<div class="tool" data-tool="hex"${page.format ? ` data-format="${page.format}"` : ''}${page.width ? ` data-width="${page.width}"` : ''}${page.height ? ` data-height="${page.height}"` : ''}>
-  <div class="tool-grid">
-    <div>
-      <label for="hex-input">${t.input}</label>
-      <textarea id="hex-input" data-role="input" spellcheck="false" aria-label="${t.input}"></textarea>
-    </div>
-    <div>
-      <div class="preview-box"><canvas data-role="preview" aria-label="Decoded bitmap preview"></canvas></div>
-      <div class="status" data-role="status" aria-live="polite"></div>
-    </div>
-  </div>
-  <div class="controls">
-    <label>${t.format}<select data-role="format">${options(HEX_FORMATS)}</select></label>
-    <label>${t.width}<input type="number" data-role="width" min="1" max="1024"></label>
-    <label>${t.height}<input type="number" data-role="height" min="1" max="1024"></label>
-    <label class="inline"><input type="checkbox" data-role="lock" checked> ${t.lock}</label>
-    <label class="inline"><input type="checkbox" data-role="invert"> ${t.invert}</label>
-  </div>
-  <div class="controls">
-    <button type="button" class="btn" data-role="detect">${t.detect}</button>
-    <button type="button" class="btn" data-role="clear">${t.clear}</button>
-    <button type="button" class="btn" data-role="download">${t.download}</button>
-    <button type="button" class="btn btn-primary" data-role="open-studio">${t.open}</button>
-  </div>
-</div>`
-}
-
-function imageToolHtml(page, t) {
-  return `<div class="tool" data-tool="image"${page.format ? ` data-format="${page.format}"` : ''}${page.width ? ` data-width="${page.width}"` : ''}${page.height ? ` data-height="${page.height}"` : ''}>
-  <label class="drop" data-role="drop">${t.drop}<input type="file" accept="image/*" data-role="file"></label>
-  <div class="controls">
-    <label>${t.width}<input type="number" data-role="width" min="1" max="1024"></label>
-    <label>${t.height}<input type="number" data-role="height" min="1" max="1024"></label>
-    <label class="inline"><input type="checkbox" data-role="keep" checked> ${t.keep}</label>
-    <label>${t.dither}<select data-role="dither">${options(DITHERS)}</select></label>
-    <label>${t.threshold}<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
-    <label class="inline"><input type="checkbox" data-role="invert"> ${t.invert}</label>
-    <label>${t.format}<select data-role="format">${options(IMAGE_FORMATS)}</select></label>
-    <label>${t.var}<input type="text" data-role="var" value="bitmap" size="12"></label>
-  </div>
-  <div class="tool-grid">
-    <div>
-      <div class="preview-box"><canvas data-role="preview" aria-label="1-bit preview"></canvas></div>
-      <div class="status" data-role="status" aria-live="polite"></div>
-    </div>
-    <div>
-      <textarea data-role="output" readonly spellcheck="false" aria-label="Generated code"></textarea>
-      <div class="controls">
-        <button type="button" class="btn btn-primary" data-role="copy" data-label="${t.copy}">${t.copy}</button>
-        <button type="button" class="btn" data-role="download">${t.download}</button>
-      </div>
-    </div>
-  </div>
-</div>`
-}
 
 function jsonLd(page, t) {
   const url = pageUrl(page.slug)
@@ -290,7 +156,7 @@ ${body}
 
 function renderPage(page) {
   const t = UI[page.lang]
-  const tool = page.tool === 'hex' ? hexToolHtml(page, t.hex) : imageToolHtml(page, t.image)
+  const tool = toolHtml(page.tool, page)
   const related = PAGES.filter((p) => p.slug !== page.slug && p.lang === page.lang)
   const relatedOther = PAGES.filter((p) => p.lang !== page.lang && page.alternate?.[p.lang] === p.slug)
 
