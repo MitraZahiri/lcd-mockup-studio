@@ -2,7 +2,7 @@
 
 **Convert images to C bitmap arrays — and C arrays back to images — with a live two-way pixel editor. For Arduino, ESP32, STM32 and Pico on SSD1306 OLED, Nokia 5110 and other LCDs.**
 
-*Formerly LCD Mockup Studio.* A modern, in-browser alternative to image2cpp, LCD Assistant and KasperCalc. Nothing to install, nothing uploaded.
+*Formerly LCD Mockup Studio.* A free browser tool in the same family as [image2cpp](https://github.com/javl/image2cpp), LCD Assistant and KasperCalc. Nothing to install, nothing uploaded.
 
 ### [▶ Open OLED2C in your browser](https://mitrazahiri.github.io/oled2c/)
 
@@ -20,7 +20,7 @@
 - **Two-way pixel editor.** Draw, erase, fill or draw lines on the preview; the C code updates as you edit, and edits to the code update the canvas.
 - **Proper 1-bit dithering.** Atkinson, Floyd-Steinberg, Bayer and a scanline "wirephoto" engraver, with contrast / threshold / invert sliders.
 - **Display mockups.** Build editable screen layouts (text, frames, battery and signal icons) on SSD1306, ST7920, PCD8544, HD44780 and ST7789 presets, or vectorize a photo of a real screen.
-- **Exports:** Arduino `.ino`, C `.h`, MicroPython, RGB565, hex dump, JSON, 1:1 PNG and SVG. Projects can be shared as a single URL.
+- **Exports:** Arduino `.ino`, C `.h`, MicroPython, hex dump, JSON, 1:1 PNG and SVG. Projects can be shared as a single URL.
 
 <div align="center">
   <img src="docs/assets/hex_demo.gif" alt="Decoding a C hex array back into an image and editing it" width="720" />
@@ -28,15 +28,24 @@
 
 ## How it compares
 
-| | **OLED2C** | image2cpp | LCD Assistant | KasperCalc |
-| :--- | :---: | :---: | :---: | :---: |
-| Image → C array | ✅ | ✅ | ✅ | ✅ |
-| C array → image | ✅ | ❌ | ❌ | ✅ |
-| Pixel editor with live code sync | ✅ | ❌ | ❌ | ⚠️ basic |
-| Dithering | Atkinson, Floyd-Steinberg, Bayer | Floyd-Steinberg, threshold | threshold | ❌ |
-| Output formats | Adafruit_GFX, U8g2, XBM, RGB565, MicroPython | Adafruit_GFX | byte table | byte table |
-| Runs in the browser | ✅ | ✅ | ❌ Windows .exe | ✅ |
-| Shareable project links | ✅ | ❌ | ❌ | ❌ |
+[image2cpp](https://github.com/javl/image2cpp) by javl and contributors is the original, well-established tool for this job. It already converts in both directions. If you only need to convert images, it does that very well, and it handles some things OLED2C does not. OLED2C is a separate project that adds a pixel editor and screen mockups.
+
+| | **OLED2C** | [image2cpp](https://github.com/javl/image2cpp) |
+| :--- | :--- | :--- |
+| Image → C array | ✅ | ✅ |
+| C array → image | ✅ | ✅ |
+| Dithering | Atkinson, Floyd-Steinberg, Bayer, threshold, scanline | Atkinson, Floyd-Steinberg, Bayer, threshold |
+| 1-bit output, horizontal and vertical | ✅ | ✅ |
+| LSB-first bytes for U8g2 / XBM | ✅ XBM output | ✅ "Swap bits" option |
+| Image → RGB565 / RGB888 | ❌ (opens and edits existing RGB565 arrays) | ✅ |
+| Several images at once, `GFXbitmapFont` output | ❌ | ✅ |
+| MicroPython `framebuf` output | ✅ | ❌ |
+| Pixel editor with live code sync | ✅ | ❌ |
+| Screen mockups and shareable project links | ✅ | ❌ |
+| Runs in the browser, nothing uploaded | ✅ | ✅ |
+| License | MIT | GPL-3.0 |
+
+*Checked against the image2cpp source on 25 December 2026. Spotted a mistake? Please [open an issue](https://github.com/MitraZahiri/oled2c/issues).*
 
 ## Quick recipes
 

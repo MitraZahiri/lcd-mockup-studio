@@ -406,21 +406,24 @@ void drawBitmap(int16_t x, int16_t y,
     description: 'Looking for an image2cpp or LCD Assistant alternative? OLED2C converts images to C arrays, decodes hex back to images, and adds a pixel editor, dithering and UI mockups. Free and open source.',
     h1: 'A Modern image2cpp & LCD Assistant Alternative',
     navLabel: 'image2cpp Alternative',
-    lead: 'image2cpp and LCD Assistant are classics. OLED2C does the same job, works in both directions (image → code and code → image) and lets you edit the result.',
+    lead: 'image2cpp by javl is the original browser tool for this job, and it already works in both directions. OLED2C is a separate project that adds a pixel editor, MicroPython output and screen mockups.',
     sections: [
       {
         h2: 'Feature comparison',
         html: `<table>
-  <thead><tr><th>Feature</th><th>OLED2C</th><th>image2cpp</th><th>LCD Assistant</th></tr></thead>
+  <thead><tr><th>Feature</th><th>OLED2C</th><th>image2cpp</th></tr></thead>
   <tbody>
-    <tr><td>Runs in the browser, no install</td><td>✅</td><td>✅</td><td>❌ Windows only</td></tr>
-    <tr><td>Image → C array</td><td>✅</td><td>✅</td><td>✅</td></tr>
-    <tr><td>Hex / C array → image</td><td>✅</td><td>Partial</td><td>❌</td></tr>
-    <tr><td>Pixel editor with live code sync</td><td>✅</td><td>❌</td><td>❌</td></tr>
-    <tr><td>Atkinson, Floyd–Steinberg, Bayer dithering</td><td>✅</td><td>Floyd–Steinberg, Atkinson</td><td>❌</td></tr>
-    <tr><td>U8g2 XBM, MicroPython, RGB565 decode</td><td>✅</td><td>Partial</td><td>❌</td></tr>
-    <tr><td>Multi-element LCD UI mockups &amp; SVG export</td><td>✅</td><td>❌</td><td>❌</td></tr>
-    <tr><td>Open source</td><td>✅ MIT</td><td>✅</td><td>❌</td></tr>
+    <tr><td>Runs in the browser, no install</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Image → C array</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Hex / C array → image</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Atkinson, Floyd–Steinberg, Bayer dithering</td><td>✅</td><td>✅</td></tr>
+    <tr><td>LSB-first bytes for U8g2 / XBM</td><td>✅</td><td>✅ “Swap bits” option</td></tr>
+    <tr><td>Image → RGB565 / RGB888</td><td>❌ opens existing RGB565 arrays only</td><td>✅</td></tr>
+    <tr><td>Several images at once, GFXbitmapFont output</td><td>❌</td><td>✅</td></tr>
+    <tr><td>MicroPython framebuf output</td><td>✅</td><td>❌</td></tr>
+    <tr><td>Pixel editor with live code sync</td><td>✅</td><td>❌</td></tr>
+    <tr><td>Multi-element LCD UI mockups &amp; SVG export</td><td>✅</td><td>❌</td></tr>
+    <tr><td>Open source</td><td>✅ MIT</td><td>✅ GPL-3.0</td></tr>
   </tbody>
 </table>`,
       },
