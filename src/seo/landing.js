@@ -66,7 +66,6 @@ function initHexTool(root) {
     canvas.getContext('2d').putImageData(new ImageData(img.data, w, h), 0, 0)
     const zoom = Math.max(1, Math.floor(Math.min(640 / w, 400 / h)))
     canvas.style.width = `${w * zoom}px`
-    canvas.style.height = `${h * zoom}px`
     status.textContent = parsed.totalBytes
       ? `${parsed.totalBytes} ${TR ? 'bayt çözüldü' : 'bytes decoded'} · ${w} × ${h} px`
       : (TR ? 'Önizleme için hex baytları veya C dizisi yapıştırın' : 'Paste hex bytes or a C array to preview')
@@ -229,7 +228,6 @@ function initImageTool(root) {
     canvas.getContext('2d').putImageData(preview, 0, 0)
     const zoom = Math.max(1, Math.floor(Math.min(512 / w, 320 / h)))
     canvas.style.width = `${w * zoom}px`
-    canvas.style.height = `${h * zoom}px`
     const demo = TR ? ' · örnek resim (yukarıdan kendi resminizi yükleyin)' : ' · demo image (upload yours above)'
     status.textContent = `${bytes.length} ${TR ? 'bayt' : 'bytes'} · ${w} × ${h} px${source ? '' : demo}`
   }
