@@ -337,7 +337,7 @@ void drawBitmap(int16_t x, int16_t y,
       { h2: 'Full example', html: `<pre>${ADAFRUIT_SNIPPET}</pre>` },
       {
         h2: 'Color TFT displays',
-        html: '<p>On ST7735, ST7789 and ILI9341, <code>drawBitmap()</code> paints the 1-bits in any 16-bit color you choose, which is perfect for icons. For full-color images use <code>drawRGBBitmap()</code> with RGB565 data – the <a href="../rgb565-converter/">RGB565 viewer</a> decodes that format.</p>',
+        html: '<p>On ST7735, ST7789 and ILI9341, <code>drawBitmap()</code> paints the 1-bits in any 16-bit color you choose, which is perfect for icons. For full-color images use <code>drawRGBBitmap()</code> with RGB565 data from the <a href="../image-to-rgb565/">Image to RGB565 converter</a>.</p>',
       },
     ],
     faq: [
@@ -394,8 +394,56 @@ void drawBitmap(int16_t x, int16_t y,
       },
     ],
     faq: [
-      { q: 'Can I paste uint16_t arrays like 0xF800?', a: 'Paste them as byte pairs (F8 00) or split 0xF800 into 0xF8, 0x00. A uint16_t parser is on the roadmap.' },
-      { q: 'Can I convert an image to RGB565 here?', a: 'This page only decodes RGB565 data back into an image. For converting images, use the 1-bit image to C array converter.' },
+      { q: 'Can I paste uint16_t arrays like 0xF800?', a: 'Yes. Paste the whole array. Numbers like 0xF800 are read as one 16-bit pixel each, and byte pairs like 0xF8, 0x00 work too.' },
+      { q: 'Can I convert an image to RGB565 here?', a: 'This page decodes RGB565 data back into an image. To go the other way, use the Image to RGB565 converter.' },
+    ],
+  },
+  {
+    slug: 'image-to-rgb565',
+    lang: 'en',
+    tool: 'image',
+    format: 'rgb565',
+    width: 128,
+    height: 160,
+    title: 'Image to RGB565 Converter — C Array for ST7735, ST7789 & ILI9341 TFT',
+    description: 'Convert PNG or JPG images to RGB565 uint16_t C arrays for color TFT displays: ST7735, ST7789 and ILI9341 with Adafruit_GFX or TFT_eSPI. Free, runs in your browser.',
+    h1: 'Image to RGB565 Converter',
+    navLabel: 'Image to RGB565',
+    lead: 'Drop an image, choose your TFT screen and copy a <code>uint16_t</code> array. The preview shows the exact colors that are left after the 16-bit conversion.',
+    sections: [
+      {
+        h2: 'Showing the image with Adafruit_GFX',
+        html: `<pre>#include "bitmap.h"
+
+// after tft.initR(...), tft.init(...) or tft.begin():
+tft.drawRGBBitmap(0, 0, bitmap, BITMAP_WIDTH, BITMAP_HEIGHT);</pre>`,
+      },
+      {
+        h2: 'Showing the image with TFT_eSPI',
+        html: `<pre>#include "bitmap.h"
+
+tft.setSwapBytes(true);   // without this, the colors are wrong
+tft.pushImage(0, 0, BITMAP_WIDTH, BITMAP_HEIGHT, bitmap);</pre>`,
+      },
+      {
+        h2: 'How much flash does it need?',
+        html: `<p>RGB565 uses 2 bytes per pixel, 16 times as much as a 1-bit bitmap.</p>
+<table>
+  <thead><tr><th>Size</th><th>Bytes</th></tr></thead>
+  <tbody>
+    <tr><td>32 × 32 icon</td><td>2,048</td></tr>
+    <tr><td>128 × 160 (ST7735)</td><td>40,960</td></tr>
+    <tr><td>240 × 240 (ST7789)</td><td>115,200</td></tr>
+    <tr><td>240 × 320 (ILI9341)</td><td>153,600</td></tr>
+  </tbody>
+</table>
+<p>An Arduino Uno has 32 KB of flash, so it can only hold small color icons. Use an ESP32 or Raspberry Pi Pico for full-screen images.</p>`,
+      },
+    ],
+    faq: [
+      { q: 'What happens to transparent pixels?', a: 'They become black, because RGB565 has no transparency.' },
+      { q: 'Red and blue are swapped on my screen. What now?', a: 'That is a display setting, not the array. Try the other RGB/BGR color order in your library setup.' },
+      { q: 'Can I turn an RGB565 array back into an image?', a: 'Yes, paste it into the RGB565 viewer.' },
     ],
   },
   {
@@ -418,7 +466,8 @@ void drawBitmap(int16_t x, int16_t y,
     <tr><td>Hex / C array → image</td><td>✅</td><td>✅</td></tr>
     <tr><td>Atkinson, Floyd–Steinberg, Bayer dithering</td><td>✅</td><td>✅</td></tr>
     <tr><td>LSB-first bytes for U8g2 / XBM</td><td>✅</td><td>✅ “Swap bits” option</td></tr>
-    <tr><td>Image → RGB565 / RGB888</td><td>❌ opens existing RGB565 arrays only</td><td>✅</td></tr>
+    <tr><td>Image → RGB565 (color TFT)</td><td>✅</td><td>✅</td></tr>
+    <tr><td>Image → RGB888</td><td>❌</td><td>✅</td></tr>
     <tr><td>Several images at once, GFXbitmapFont output</td><td>❌</td><td>✅</td></tr>
     <tr><td>MicroPython framebuf output</td><td>✅</td><td>❌</td></tr>
     <tr><td>Pixel editor with live code sync</td><td>✅</td><td>❌</td></tr>

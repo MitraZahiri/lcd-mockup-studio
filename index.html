@@ -111,7 +111,7 @@
               "name": "How is this different from image2cpp?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "image2cpp is the original browser tool. It also converts in both directions, and it exports RGB565 and RGB888. OLED2C adds a pixel editor that stays in sync with the C code, MicroPython output and screen mockups."
+                "text": "image2cpp is the original browser tool. It also converts in both directions, and it can also export RGB888 and convert several images at once. OLED2C adds a pixel editor that stays in sync with the C code, MicroPython output and screen mockups."
               }
             }
           ]
@@ -162,12 +162,16 @@
           <p>Drop the image above, keep the screen at 128 × 64 and choose “Complete Arduino sketch” as the output. Copy the code into the Arduino IDE and upload it.</p>
         </details>
         <details>
+          <summary>Does it work with color TFT screens?</summary>
+          <p>Yes. Choose an ST7735, ST7789 or ILI9341 screen and you get RGB565 code for Adafruit_GFX and TFT_eSPI. Full-screen color images are large (240 × 320 is 153,600 bytes), so use a board with enough flash, such as an ESP32.</p>
+        </details>
+        <details>
           <summary>How do I turn a C array back into an image?</summary>
           <p>Open “Code → Image” and paste the array. The size is detected from the number of bytes. If the picture looks scrambled, try another byte format or width.</p>
         </details>
         <details>
           <summary>How is this different from image2cpp?</summary>
-          <p><a href="https://github.com/javl/image2cpp">image2cpp</a> is the original browser tool. It also converts in both directions, and it exports RGB565 and RGB888. OLED2C adds a pixel editor that stays in sync with the C code, MicroPython output and screen mockups.</p>
+          <p><a href="https://github.com/javl/image2cpp">image2cpp</a> is the original browser tool. It also converts in both directions, and it can also export RGB888 and convert several images at once. OLED2C adds a pixel editor that stays in sync with the C code, MicroPython output and screen mockups.</p>
         </details>
       </section>
 
@@ -179,6 +183,7 @@
           <li><a href="./tools/u8g2-xbm-converter/">U8g2 XBM</a></li>
           <li><a href="./tools/adafruit-gfx-bitmap-converter/">Adafruit GFX</a></li>
           <li><a href="./tools/micropython-framebuf-converter/">MicroPython framebuf</a></li>
+          <li><a href="./tools/image-to-rgb565/">Image to RGB565 (color TFT)</a></li>
           <li><a href="./tools/rgb565-converter/">RGB565 viewer</a></li>
           <li><a href="./tools/resmi-c-dizisine-cevirme/" lang="tr">Türkçe</a></li>
           <li><a href="./tools/">All tools</a></li>
