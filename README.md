@@ -16,6 +16,7 @@
 ## What it does
 
 - **Image → C array.** Drop or paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>) a PNG, JPG, BMP or SVG and get a `PROGMEM` byte array for Adafruit_GFX, U8g2, XBM or MicroPython `framebuf`.
+- **Color TFT screens.** Get RGB565 `uint16_t` code for ST7735, ST7789 and ILI9341 with Adafruit_GFX or TFT_eSPI.
 - **C array → image.** Paste an existing `{ 0x00, 0xFF, ... }` array, XBM header or raw hex dump and see it on screen instantly.
 - **Two-way pixel editor.** Draw, erase, fill or draw lines on the preview; the C code updates as you edit, and edits to the code update the canvas.
 - **Proper 1-bit dithering.** Atkinson, Floyd-Steinberg, Bayer and a scanline "wirephoto" engraver, with contrast / threshold / invert sliders.
@@ -37,7 +38,8 @@
 | Dithering | Atkinson, Floyd-Steinberg, Bayer, threshold, scanline | Atkinson, Floyd-Steinberg, Bayer, threshold |
 | 1-bit output, horizontal and vertical | ✅ | ✅ |
 | LSB-first bytes for U8g2 / XBM | ✅ XBM output | ✅ "Swap bits" option |
-| Image → RGB565 / RGB888 | ❌ (opens and edits existing RGB565 arrays) | ✅ |
+| Image → RGB565 (color TFT) | ✅ | ✅ |
+| Image → RGB888 | ❌ | ✅ |
 | Several images at once, `GFXbitmapFont` output | ❌ | ✅ |
 | MicroPython `framebuf` output | ✅ | ❌ |
 | Pixel editor with live code sync | ✅ | ❌ |
