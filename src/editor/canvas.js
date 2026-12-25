@@ -345,6 +345,9 @@ export function renderCanvas() {
     `${editorState.grid.size}px`,
   )
 
+  // Lets handles and grid lines stay the same size on screen at every zoom level
+  canvasElement.style.setProperty('--view-scale', String(scale))
+
   canvasElement.innerHTML = ''
 
   /*
