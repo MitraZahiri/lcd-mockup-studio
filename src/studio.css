@@ -96,7 +96,20 @@ details.panel > summary { margin: 0; }
 details.panel[open] > summary { margin-bottom: 12px; }
 .more-fields > summary { padding: 6px 0; color: #9aa5b1; font-size: 12px; }
 
-.quickstart-card { padding: 20px; }
+
+/* Below the display, so it never covers the drawing */
+.canvas-area { position: relative; }
+.canvas-hint {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  margin: 0;
+  color: #9aa5b1;
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
 
 /* ---------- phones and small windows ---------- */
 
@@ -146,10 +159,6 @@ details.panel[open] > summary { margin-bottom: 12px; }
   .workspace-header { padding: 0 10px; }
   .workspace-actions button { min-width: 36px; min-height: 36px; }
   .canvas-area { position: relative; padding: 16px; }
-  .quickstart-card { padding: 14px; }
-  .quickstart-title p { margin-bottom: 12px; }
-  .quickstart-grid { gap: 8px; margin-bottom: 0; }
-  .qs-text span, .qs-icon { display: none; }
 }
 
 /* ---------- canvas: same handle and line size at every zoom level ---------- */
@@ -209,7 +218,6 @@ details.panel[open] > summary { margin-bottom: 12px; }
 
 @media (max-width: 1100px) {
   .canvas-area { position: relative; }
-  .qs-text span { display: none; }
 }
 
 @media (max-width: 900px) {

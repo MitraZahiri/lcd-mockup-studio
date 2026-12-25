@@ -662,37 +662,7 @@ document.querySelector('#app').innerHTML = `
 
         </div>
 
-        <div class="canvas-quickstart" id="canvas-quickstart">
-          <div class="quickstart-card">
-            <div class="quickstart-title">
-              <h2>Start with an example</h2>
-              <p>Or add your own text and shapes from the panel.</p>
-            </div>
-            <div class="quickstart-grid">
-              <button class="quickstart-card-btn" type="button" data-sample-id="controller">
-                <span class="qs-icon">🎛️</span>
-                <div class="qs-text">
-                  <strong>Industrial HMI</strong>
-                  <span>128 × 64 STN Graphic LCD</span>
-                </div>
-              </button>
-              <button class="quickstart-card-btn" type="button" data-sample-id="marlin-3d">
-                <span class="qs-icon">🖨️</span>
-                <div class="qs-text">
-                  <strong>3D Printer Marlin</strong>
-                  <span>128 × 64 Blue Graphic LCD</span>
-                </div>
-              </button>
-              <button class="quickstart-card-btn" type="button" data-sample-id="iot-weather">
-                <span class="qs-icon">📟</span>
-                <div class="qs-text">
-                  <strong>IoT Weather Station</strong>
-                  <span>128 × 64 ESP32 OLED</span>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
+        <p class="canvas-hint" id="canvas-hint">Add text or shapes from the panel</p>
 
       </div>
 
@@ -3453,10 +3423,10 @@ function updateInterface() {
 
   updateActionButtons()
 
-  const quickstartContainer = document.querySelector('#canvas-quickstart')
-  if (quickstartContainer) {
+  const canvasHint = document.querySelector('#canvas-hint')
+  if (canvasHint) {
     const hasContent = editorState.elements.length > 0 || Boolean(editorState.reference.src)
-    quickstartContainer.hidden = hasContent
+    canvasHint.hidden = hasContent
   }
 
   if (lcdPresetSelect) {
@@ -3583,7 +3553,7 @@ document.querySelector('#buy-me-coffee-btn')?.addEventListener('click', () => {
 })
 
 // ======================================================
-// PRO FEATURES: TOASTS, PRESETS, QUICKSTART & SHORTCUTS
+// PRO FEATURES: TOASTS, PRESETS & SHORTCUTS
 // ======================================================
 
 export function showToast(message, type = 'info') {
@@ -3647,30 +3617,10 @@ function initShortcutsModal() {
   })
 }
 
-function initQuickstart() {
-  const quickstart = document.querySelector('#canvas-quickstart')
-  if (!quickstart) return
-
-  quickstart.querySelectorAll('.quickstart-card-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const sampleId = btn.dataset.sampleId
-      const sample = LCD_SAMPLES.find((s) => s.id === sampleId)
-      if (sample) {
-        showToast(`Loading ${sample.title}...`, 'info')
-        const result = await applyReference(loadReferenceFromUrl(sample.url, sample.title))
-        if (result) {
-          analyzeReferenceButton.click()
-        }
-      }
-    })
-  })
-}
-
 initMenus()
 initPanelSwitch({ subscribe, getSelectedId: () => editorState.selectedId, onLayout: fitCanvasToWorkspace })
 initHardwarePresets()
 initShortcutsModal()
-initQuickstart()
 
 function initShareUrl() {
   const shareBtn = document.querySelector('#share-project')
