@@ -18,8 +18,7 @@
 
 body {
   margin: 0;
-  min-width: 1000px;
-  min-height: 100vh;
+    min-height: 100vh;
   overflow: hidden;
 }
 
@@ -203,18 +202,6 @@ button {
 .properties-empty strong {
   color: #c9d1d9;
   font-size: 13px;
-}
-
-.document-summary {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 10px;
-  color: #7f8995;
-  font-size: 11px;
-}
-
-.document-summary strong {
-  color: #c9d1d9;
 }
 
 .panel-header {
@@ -524,19 +511,6 @@ button {
 }
 
 .status-left,
-.status-right {
-  display: flex;
-  align-items: center;
-
-  gap: 14px;
-}
-
-.status-right label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
 .statusbar button {
   padding: 2px 7px;
 }
@@ -1211,19 +1185,6 @@ kbd {
   text-align: center;
 }
 
-.quickstart-tag {
-  display: inline-block;
-  background: rgba(46, 160, 67, 0.2);
-  color: #3fb950;
-  border: 1px solid rgba(63, 185, 80, 0.4);
-  border-radius: 12px;
-  padding: 2px 10px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 10px;
-}
-
 .quickstart-title h2 {
   font-size: 18px;
   font-weight: 700;
@@ -1280,15 +1241,6 @@ kbd {
   display: block;
   font-size: 10px;
   color: #7b8895;
-}
-
-.quickstart-hints {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 11px;
-  color: #6e7681;
 }
 
 /* ==========================================================================
