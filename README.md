@@ -10,7 +10,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-facc15)](LICENSE)
 
 <div align="center">
-  <img src="docs/assets/oled2c_demo.gif" alt="Converting an image to an OLED bitmap and exporting C code in OLED2C" width="720" />
+  <img src="docs/assets/oled2c_demo.gif" alt="Dropping a cat picture into OLED2C, choosing a dithering style and copying the C code" width="720" />
 </div>
 
 ## What it does
@@ -18,13 +18,13 @@
 - **Image → C array.** Drop or paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>) a PNG, JPG, BMP or SVG and get a `PROGMEM` byte array for Adafruit_GFX, U8g2, XBM or MicroPython `framebuf`.
 - **Color TFT screens.** Get RGB565 `uint16_t` code for ST7735, ST7789 and ILI9341 with Adafruit_GFX or TFT_eSPI.
 - **C array → image.** Paste an existing `{ 0x00, 0xFF, ... }` array, XBM header or raw hex dump and see it on screen instantly.
-- **Two-way pixel editor.** Draw, erase, fill or draw lines on the preview; the C code updates as you edit, and edits to the code update the canvas.
+- **Two-way pixel editor.** Click **Edit pixels** to draw, erase, fill or add lines and boxes. The C code updates as you draw, and the picture updates when you change the code.
 - **Proper 1-bit dithering.** Atkinson, Floyd-Steinberg, Bayer and a scanline "wirephoto" engraver, with contrast / threshold / invert sliders.
 - **Display mockups.** In the [Studio](https://mitrazahiri.github.io/oled2c/studio/), build editable screen layouts (text, frames, battery and signal icons) on SSD1306, ST7920, PCD8544, HD44780 and ST7789 presets, or vectorize a photo of a real screen.
 - **Exports:** Arduino `.ino`, C `.h`, MicroPython, hex dump, JSON, 1:1 PNG and SVG. Projects can be shared as a single URL.
 
 <div align="center">
-  <img src="docs/assets/hex_demo.gif" alt="Decoding a C hex array back into an image and editing it" width="720" />
+  <img src="docs/assets/hex_demo.gif" alt="Pasting a C array into OLED2C, seeing the image and drawing on it while the code updates" width="720" />
 </div>
 
 ## How it compares
