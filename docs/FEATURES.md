@@ -3,7 +3,7 @@
 [← Back to README](../README.md) · [Open the app](https://mitrazahiri.github.io/oled2c/)
 
 <div align="center">
-  <img src="assets/telegraph_demo.gif" alt="1-bit wirephoto scanline engraving workflow" width="720" />
+  <img src="assets/telegraph_demo.gif" alt="Turning a photo into a scanline wirephoto in the OLED2C Studio and exporting the C code" width="720" />
 </div>
 
 ## ⚡ Key Capabilities
