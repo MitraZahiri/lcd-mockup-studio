@@ -31,6 +31,7 @@ const LABELS = {
       var: 'Variable name',
       copy: '📋 Copy code',
       download: '⬇ Download file',
+      edit: '✏️ Edit pixels',
     },
   },
   tr: {
@@ -61,6 +62,7 @@ const LABELS = {
       var: 'Değişken adı',
       copy: '📋 Kodu kopyala',
       download: '⬇ Dosyayı indir',
+      edit: '✏️ Pikselleri düzenle',
     },
   },
 }
@@ -157,6 +159,7 @@ function imageToolHtml(page, t) {
       <div class="controls">
         <button type="button" class="btn btn-primary" data-role="copy" data-label="${t.copy}">${t.copy}</button>
         <button type="button" class="btn" data-role="download">${t.download}</button>
+        <button type="button" class="btn" data-role="edit">${t.edit}</button>
       </div>
     </div>
   </div>

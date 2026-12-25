@@ -18,7 +18,7 @@ test('fitInside stretches when proportions are not kept', () => {
 test('the image tool has every control the script needs, in both languages', () => {
   for (const lang of ['en', 'tr']) {
     const html = toolHtml('image', { lang })
-    for (const role of ['file', 'drop', 'screen', 'width', 'height', 'keep', 'dither', 'threshold', 'invert', 'format', 'var', 'preview', 'output', 'status', 'copy', 'download']) {
+    for (const role of ['file', 'drop', 'screen', 'width', 'height', 'keep', 'dither', 'threshold', 'invert', 'format', 'var', 'preview', 'output', 'status', 'copy', 'download', 'edit']) {
       assert.equal(html.split(`data-role="${role}"`).length, 2, `${lang} ${role}`)
     }
     assert.ok(!html.includes('undefined'))

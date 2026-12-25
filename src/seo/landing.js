@@ -33,6 +33,15 @@ function studioUrl(tool) {
   return new URL(`${SITE_ROOT}studio/?tool=${tool}`, window.location.href).href
 }
 
+function openInPixelEditor(bitmap) {
+  try {
+    sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(bitmap))
+  } catch {
+    // Storage unavailable: the studio still opens with its default sample.
+  }
+  location.href = studioUrl('hex')
+}
+
 function initHexTool(root) {
   const input = $(root, '[data-role="input"]')
   const format = $(root, '[data-role="format"]')
@@ -116,18 +125,13 @@ function initHexTool(root) {
   })
 
   $(root, '[data-role="open-studio"]').addEventListener('click', () => {
-    try {
-      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify({
-        code: input.value,
-        format: format.value,
-        width: Number(width.value),
-        height: Number(height.value),
-      }))
-    } catch {
-      // Storage unavailable: the studio still opens with its default sample.
-    }
     trackEvent('landing_open_studio', { tool: 'hex', page: location.pathname })
-    location.href = studioUrl('hex')
+    openInPixelEditor({
+      code: input.value,
+      format: format.value,
+      width: Number(width.value),
+      height: Number(height.value),
+    })
   })
 
   render()
@@ -163,6 +167,7 @@ function initImageTool(root) {
   syncScreen()
 
   let source = null
+  let mono = null
 
   function drawSample() {
     // Built-in demo so the converter shows output before any upload.
@@ -210,7 +215,7 @@ function initImageTool(root) {
       invert: invert.checked,
       contrast: 0,
     })
-    const mono = dithered.createImageData('#ffffff', '#000000')
+    mono = dithered.createImageData('#ffffff', '#000000')
 
     const bytes = generateMonochromeBytes(mono, { format: format.value, threshold: 128 })
     output.value = formatCSource({
@@ -298,6 +303,23 @@ function initImageTool(root) {
     a.href = URL.createObjectURL(blob)
     a.click()
     URL.revokeObjectURL(a.href)
+  })
+  $(root, '[data-role="edit"]').addEventListener('click', () => {
+    // The pixel editor reads plain arrays, not whole sketches or Python code
+    const editable = ['xbm', 'u8g2'].includes(format.value) ? format.value : 'adafruit'
+    const size = { width: canvas.width, height: canvas.height }
+    trackEvent('landing_open_studio', { tool: 'image', page: location.pathname })
+    openInPixelEditor({
+      ...size,
+      format: editable,
+      code: formatCSource({
+        ...size,
+        bitmapBytes: generateMonochromeBytes(mono, { format: editable, threshold: 128 }),
+        format: editable,
+        variableName: varName.value || 'bitmap',
+        projectName: 'Converted image',
+      }),
+    })
   })
 
   convert()
