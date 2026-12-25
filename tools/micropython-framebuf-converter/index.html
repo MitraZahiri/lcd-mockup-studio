@@ -24,9 +24,9 @@
       window.LCD_ANALYTICS_CONFIG = {"gaMeasurementId":"","goatCounterCode":"mitrazahiri","debug":false};
     </script>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://mitrazahiri.github.io/oled2c/tools/micropython-framebuf-converter/#app","name":"MicroPython framebuf Image Converter","url":"https://mitrazahiri.github.io/oled2c/tools/micropython-framebuf-converter/","description":"Convert images to MicroPython framebuf bytearrays for SSD1306 OLEDs on ESP32 and Raspberry Pi Pico. MONO_HLSB output with ready-to-run blit() example. Free online.","applicationCategory":"DeveloperApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mitra Zahiri","url":"https://github.com/MitraZahiri"},"isPartOf":{"@id":"https://mitrazahiri.github.io/oled2c/#webapp"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"OLED2C","item":"https://mitrazahiri.github.io/oled2c/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://mitrazahiri.github.io/oled2c/tools/"},{"@type":"ListItem","position":3,"name":"MicroPython framebuf Image Converter","item":"https://mitrazahiri.github.io/oled2c/tools/micropython-framebuf-converter/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work with CircuitPython?","acceptedAnswer":{"@type":"Answer","text":"CircuitPython uses displayio and bitmap files, but the raw bytes from this tool can be loaded into a displayio.Bitmap with a small loop."}}]}]}</script>
-    <script type="module" crossorigin src="../../assets/dithering-C0DtE6cK.js"></script>
-    <script type="module" crossorigin src="../../assets/landing-DXlS8LgA.js"></script>
-    <link rel="stylesheet" crossorigin href="../../assets/landing-COKeVsWp.css">
+    <script type="module" crossorigin src="../../assets/dithering-D7f0bmQq.js"></script>
+    <script type="module" crossorigin src="../../assets/landing-BffETton.js"></script>
+    <link rel="stylesheet" crossorigin href="../../assets/landing-9tlT8oi4.css">
   </head>
   <body>
     <header class="site-header">
@@ -37,7 +37,7 @@
           <a href="../image-to-c-array/">Image → C Array</a>
           <a href="../ssd1306-bitmap-converter/">SSD1306</a>
           <a href="../">Tools</a>
-          <a href="../../">Studio</a>
+          <a href="../../studio/">Studio</a>
         </nav>
       </div>
     </header>
@@ -46,17 +46,23 @@
       <h1>MicroPython framebuf Image Converter</h1>
       <p class="lead">Get a <code>bytearray</code> and a <code>framebuf.FrameBuffer</code> you can <code>blit()</code> straight onto an SSD1306 from MicroPython on ESP32 or Raspberry Pi Pico.</p>
 <div class="tool" data-tool="image" data-format="micropython">
-  <label class="drop" data-role="drop">📁 Click, drop or paste (Ctrl+V) an image<input type="file" accept="image/*" data-role="file"></label>
+  <label class="drop" data-role="drop">📁 Click, drop or paste (Ctrl+V) an image<input type="file" class="visually-hidden" accept="image/*" data-role="file"></label>
   <div class="controls">
-    <label>Width<input type="number" data-role="width" min="1" max="1024"></label>
-    <label>Height<input type="number" data-role="height" min="1" max="1024"></label>
-    <label class="inline"><input type="checkbox" data-role="keep" checked> Keep aspect</label>
-    <label>Dithering<select data-role="dither"><option value="threshold">Threshold (logos, text)</option><option value="atkinson">Atkinson (photos)</option><option value="floyd-steinberg">Floyd–Steinberg</option><option value="bayer4">Bayer 4×4</option><option value="bayer8">Bayer 8×8</option></select></label>
-    <label>Threshold<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
-    <label class="inline"><input type="checkbox" data-role="invert"> Invert</label>
+    <label>Screen<select data-role="screen"><option value="128x64">SSD1306 OLED · 128 × 64</option><option value="128x32">SSD1306 OLED · 128 × 32</option><option value="84x48">Nokia 5110 · 84 × 48</option><option value="custom">Custom size</option></select></label>
+    <label>Style<select data-role="dither"><option value="threshold">Threshold (logos, text)</option><option value="atkinson">Atkinson (photos)</option><option value="floyd-steinberg">Floyd–Steinberg</option><option value="bayer4">Bayer 4×4</option><option value="bayer8">Bayer 8×8</option></select></label>
     <label>Output<select data-role="format"><option value="adafruit">Adafruit GFX drawBitmap (.h)</option><option value="xbm">U8g2 drawXBMP / XBM (.h)</option><option value="u8g2">Vertical pages / SSD1306 RAM (.h)</option><option value="micropython">MicroPython framebuf (.py)</option><option value="arduino_sketch">Complete Arduino sketch (.ino)</option></select></label>
-    <label>Variable name<input type="text" data-role="var" value="bitmap" size="12"></label>
+    <label class="inline"><input type="checkbox" data-role="invert"> Invert</label>
   </div>
+  <details class="more" data-role="more">
+    <summary>More settings</summary>
+    <div class="controls">
+      <label>Width<input type="number" data-role="width" min="1" max="1024"></label>
+      <label>Height<input type="number" data-role="height" min="1" max="1024"></label>
+      <label class="inline"><input type="checkbox" data-role="keep" checked> Keep proportions</label>
+      <label>Threshold<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
+      <label>Variable name<input type="text" data-role="var" value="bitmap" size="12"></label>
+    </div>
+  </details>
   <div class="tool-grid">
     <div>
       <div class="preview-box"><canvas data-role="preview" aria-label="1-bit preview"></canvas></div>
@@ -67,6 +73,7 @@
       <div class="controls">
         <button type="button" class="btn btn-primary" data-role="copy" data-label="📋 Copy code">📋 Copy code</button>
         <button type="button" class="btn" data-role="download">⬇ Download file</button>
+        <button type="button" class="btn" data-role="edit">✏️ Edit pixels</button>
       </div>
     </div>
   </div>
@@ -95,7 +102,7 @@ oled.show()</pre>
       <section class="cta">
         <h2>Open the full OLED2C editor</h2>
         <p>Design complete LCD/OLED screens with text, icons and gauges, edit pixels, simulate the display and export C, SVG or PNG.</p>
-        <p><a class="btn btn-primary" href="../../">Launch Studio →</a></p>
+        <p><a class="btn btn-primary" href="../../studio/">Launch Studio →</a></p>
       </section>
       <section>
         <h2>Related tools</h2>
