@@ -24,6 +24,7 @@ export function parseHexInput(rawText) {
       detectedHeight: null,
       variableName: null,
       formatSuggestion: 'adafruit',
+      isWords: false,
     }
   }
 
@@ -46,7 +47,7 @@ export function parseHexInput(rawText) {
 
   // 2. Detect Variable Name (e.g. const unsigned char epd_bitmap[] ...)
   let variableName = null
-  const varMatch = text.match(/(?:unsigned\s+char|uint8_t|char|const\s+char|byte)\s+(?:PROGMEM\s+)?([a-zA-Z0-9_]+)\s*\[/i)
+  const varMatch = text.match(/(?:unsigned\s+char|unsigned\s+short|uint8_t|uint16_t|char|const\s+char|byte)\s+(?:PROGMEM\s+)?([a-zA-Z0-9_]+)\s*\[/i)
   if (varMatch) {
     variableName = varMatch[1]
   }
@@ -71,22 +72,32 @@ export function parseHexInput(rawText) {
 
   const byteList = []
 
-  // 4. Try standard 0x.. or \x.. hex tokens first
+  // 4. 16-bit arrays such as { 0xF800, 0x07E0 }: each number is two bytes, high byte first
+  const numbers = text.match(/\b0x[0-9a-f]+\b/gi) || []
+  const isWords = numbers.filter((n) => n.length === 5 || n.length === 6).length > numbers.length / 2
+
+  // 5. Try standard 0x.. or \x.. hex tokens
   const hexMatches = text.match(/0x[0-9a-fA-F]{1,2}|\\x[0-9a-fA-F]{1,2}/gi)
-  if (hexMatches && hexMatches.length > 0) {
+  if (isWords) {
+    formatSuggestion = 'rgb565_be'
+    for (const n of numbers) {
+      const word = parseInt(n, 16)
+      byteList.push((word >> 8) & 0xff, word & 0xff)
+    }
+  } else if (hexMatches && hexMatches.length > 0) {
     for (let i = 0; i < hexMatches.length; i++) {
       const clean = hexMatches[i].replace(/^[0x\\]+/i, '')
       byteList.push(parseInt(clean, 16) & 0xff)
     }
   } else {
-    // 5. Try whitespace / comma-separated 2-character hex pairs e.g. "00 FF 1A 2B"
+    // 6. Try whitespace / comma-separated 2-character hex pairs e.g. "00 FF 1A 2B"
     const pairMatches = text.match(/\b[0-9a-fA-F]{2}\b/g)
     if (pairMatches && pairMatches.length >= 2) {
       for (let i = 0; i < pairMatches.length; i++) {
         byteList.push(parseInt(pairMatches[i], 16) & 0xff)
       }
     } else {
-      // 6. Continuous hex string fallback e.g. "00FF1A2B"
+      // 7. Continuous hex string fallback e.g. "00FF1A2B"
       const cleaned = text.replace(/[^0-9a-fA-F]/g, '')
       if (cleaned.length >= 2) {
         for (let i = 0; i < cleaned.length - 1; i += 2) {
@@ -106,6 +117,7 @@ export function parseHexInput(rawText) {
     detectedHeight,
     variableName,
     formatSuggestion,
+    isWords,
   }
 }
 
@@ -556,10 +568,16 @@ export function formatBytesIntoSource(originalText, bytes, width, height, format
     ? Math.max(1, Math.min(16, width))
     : 16
 
+  // A uint16_t array must stay one: write its bytes back in pairs
+  const asWords = format.startsWith('rgb565') && parseHexInput(originalText).isWords
+  const hex = (b) => b.toString(16).padStart(2, '0').toUpperCase()
+
   const hexLines = []
   for (let i = 0; i < bytes.length; i += bytesPerLine) {
-    const slice = Array.from(bytes.slice(i, i + bytesPerLine))
-      .map(b => '0x' + b.toString(16).padStart(2, '0').toUpperCase())
+    const chunk = Array.from(bytes.slice(i, i + bytesPerLine))
+    const slice = asWords
+      ? chunk.filter((_, n) => n % 2 === 0).map((b, n) => '0x' + hex(b) + hex(chunk[n * 2 + 1] ?? 0))
+      : chunk.map(b => '0x' + hex(b))
     const isLast = (i + bytesPerLine >= bytes.length)
     hexLines.push('  ' + slice.join(', ') + (isLast ? '' : ','))
   }
@@ -587,7 +605,7 @@ export function formatBytesIntoSource(originalText, bytes, width, height, format
     // Update array size brackets e.g. bmp[1024] -> bmp[bytes.length]
     beforeBrace = beforeBrace.replace(
       /(\[[a-zA-Z0-9_]*)\d+(\]\s*(?:PROGMEM\s*)?=\s*\{)/gi,
-      `$1${bytes.length}$2`
+      `$1${asWords ? bytes.length / 2 : bytes.length}$2`
     )
 
     return `${beforeBrace}\n${formattedBody}\n${afterBrace}`
