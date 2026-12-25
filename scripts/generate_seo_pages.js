@@ -3,27 +3,17 @@
 //
 //   node scripts/generate_seo_pages.js
 
-import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PAGES, SITE_URL } from './seo-pages.data.js'
+import { analyticsConfig } from './site-html.js'
 import { esc, toolHtml } from './tool-html.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TOOLS_DIR = join(ROOT, 'tools')
 
-// The analytics codes live only in index.html; the landing pages reuse them.
-const INDEX_HTML = readFileSync(join(ROOT, 'index.html'), 'utf8')
-function analyticsCode(key) {
-  const match = INDEX_HTML.match(new RegExp(`^\\s*${key}: '([\\w.-]*)'`, 'm'))
-  if (!match) throw new Error(`${key} not found in index.html`)
-  return match[1]
-}
-const ANALYTICS_CONFIG = JSON.stringify({
-  gaMeasurementId: analyticsCode('gaMeasurementId'),
-  goatCounterCode: analyticsCode('goatCounterCode'),
-  debug: false,
-})
+const ANALYTICS_CONFIG = analyticsConfig()
 
 const TODAY = new Date().toISOString().slice(0, 10)
 
@@ -135,7 +125,7 @@ ${hreflang}
           <a href="../image-to-c-array/">Image → C Array</a>
           <a href="../ssd1306-bitmap-converter/">SSD1306</a>
           <a href="../">${t.tools}</a>
-          <a href="../../">${t.home}</a>
+          <a href="../../studio/">${t.home}</a>
         </nav>
       </div>
     </header>
@@ -177,7 +167,7 @@ ${faq}
       <section class="cta">
         <h2>${t.openStudio}</h2>
         <p>${t.openStudioText}</p>
-        <p><a class="btn btn-primary" href="../../">${t.launch}</a></p>
+        <p><a class="btn btn-primary" href="../../studio/">${t.launch}</a></p>
       </section>
       <section>
         <h2>${t.related}</h2>
@@ -249,6 +239,7 @@ ${PAGES.filter((p) => p.lang === 'tr').map(card).join('\n')}
     .replace(/href="\.\.\/\.\.\/"/g, 'href="../"')
     .replace(/href="\.\.\/\.\.\/favicon\.svg"/g, 'href="../favicon.svg"')
     .replace(/href="\.\.\/([a-z0-9-]+)\/"/g, 'href="$1/"')
+    .replace(/href="\.\.\/\.\.\/studio\/"/g, 'href="../studio/"')
     .replace('href="../">Tools', 'href="./">Tools')
     .replace('src="../../src/seo/landing.js"', 'src="../src/seo/landing.js"')
 }
@@ -257,6 +248,7 @@ function renderSitemap() {
   const urls = [
     { loc: SITE_URL, priority: '1.0' },
     { loc: `${SITE_URL}tools/`, priority: '0.9' },
+    { loc: `${SITE_URL}studio/`, priority: '0.8' },
     ...PAGES.map((p) => ({ loc: pageUrl(p.slug), priority: p.lang === 'en' ? '0.8' : '0.7' })),
   ]
   return `<?xml version="1.0" encoding="UTF-8"?>

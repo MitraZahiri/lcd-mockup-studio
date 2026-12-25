@@ -85,7 +85,7 @@ document.querySelector('#app').innerHTML = `
     <header class="topbar">
 
       <div class="brand">
-        <div class="brand-icon">2C</div>
+        <a class="brand-icon" href="../" title="Back to the converter" aria-label="OLED2C home">2C</a>
 
         <div class="brand-copy">
           <strong>OLED2C</strong>
@@ -183,7 +183,7 @@ document.querySelector('#app').innerHTML = `
         <div class="separator"></div>
 
         <a
-          href="./tools/"
+          href="../tools/"
           class="shortcuts-button"
           id="free-tools-link"
           title="Free online tools: hex to image, image to C array, SSD1306 bitmap converter"

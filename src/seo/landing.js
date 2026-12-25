@@ -26,8 +26,11 @@ function $(root, sel) {
   return root.querySelector(sel)
 }
 
+// The tool pages live two levels deep; other pages say where the site root is.
+const SITE_ROOT = document.body.dataset.root || '../../'
+
 function studioUrl(tool) {
-  return new URL(`../../?tool=${tool}`, window.location.href).href
+  return new URL(`${SITE_ROOT}studio/?tool=${tool}`, window.location.href).href
 }
 
 function initHexTool(root) {
@@ -236,6 +239,7 @@ function initImageTool(root) {
     const img = new Image()
     img.onload = () => {
       source = img
+      root.dispatchEvent(new CustomEvent('image-loaded', { bubbles: true }))
       convert()
       URL.revokeObjectURL(img.src)
       trackEvent('landing_image_convert', { page: location.pathname })
