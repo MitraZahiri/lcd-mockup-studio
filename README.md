@@ -91,6 +91,11 @@ If the tool saved you time, a ⭐ helps other makers find it.
   <img src="docs/assets/buymeacoffee.png" alt="Buy Me A Coffee" height="40" />
 </a>
 
+## Thanks
+
+- **[image2cpp](https://github.com/javl/image2cpp)** by [javl](https://github.com/javl) and its contributors: the original browser tool for turning images into byte arrays and back, used by makers for years. OLED2C is a separate codebase and does not include image2cpp code, but it follows the path image2cpp opened. If it helps you, please consider [supporting javl](https://github.com/sponsors/javl).
+- **KasperCalc**, whose bitmap editor inspired the two-way pixel editor.
+
 ## Author
 
 **Mitra Zahiri** · [GitHub](https://github.com/MitraZahiri) · [LinkedIn](https://www.linkedin.com/in/mitra-zahiri) · [Behance](https://www.behance.net/mitrazahiri98/projects)
