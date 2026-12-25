@@ -11,7 +11,7 @@ import {
   HEX_SAMPLES,
 } from '../display/hexDecoder.js'
 import { generateMonochromeBytes, formatCSource } from '../export/cExport.js'
-import { imageDataToRgb565, rgb565ToRgba, formatRgb565Source } from '../export/rgb565.js'
+import { rgbToRgb565, imageDataToRgb565, rgb565ToRgba, formatRgb565Source } from '../export/rgb565.js'
 import { processDithering } from '../analysis/dithering.js'
 import { fitInside } from './fit.js'
 import { initAnalytics, trackPageView, trackEvent } from '../analytics.js'
@@ -43,6 +43,13 @@ function openInPixelEditor(bitmap) {
   location.href = studioUrl('hex')
 }
 
+// A small color picture: red grows to the right, green grows downwards
+function colorSample(w, h) {
+  const words = Uint16Array.from({ length: w * h }, (_, i) =>
+    rgbToRgb565(((i % w) * 255) / (w - 1), (Math.floor(i / w) * 255) / (h - 1), 128))
+  return formatRgb565Source({ words, width: w, height: h, projectName: 'Color sample' })
+}
+
 function initHexTool(root) {
   const input = $(root, '[data-role="input"]')
   const format = $(root, '[data-role="format"]')
@@ -58,7 +65,9 @@ function initHexTool(root) {
   height.value = defaults.height || 64
 
   const sample = HEX_SAMPLES.find((s) => s.format === format.value && s.width === Number(width.value)) || HEX_SAMPLES[0]
-  input.value = sample.getCode()
+  input.value = format.value.startsWith('rgb565')
+    ? colorSample(Number(width.value), Number(height.value))
+    : sample.getCode()
   if (!defaults.format) format.value = sample.format
 
   function render() {
