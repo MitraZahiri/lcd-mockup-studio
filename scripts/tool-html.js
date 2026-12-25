@@ -20,8 +20,11 @@ const LABELS = {
       drop: '📁 Click, drop or paste (Ctrl+V) an image',
       width: 'Width',
       height: 'Height',
-      keep: 'Keep aspect',
-      dither: 'Dithering',
+      screen: 'Screen',
+      custom: 'Custom size',
+      more: 'More settings',
+      keep: 'Keep proportions',
+      dither: 'Style',
       threshold: 'Threshold',
       invert: 'Invert',
       format: 'Output',
@@ -47,8 +50,11 @@ const LABELS = {
       drop: '📁 Resim seçin, sürükleyin veya yapıştırın (Ctrl+V)',
       width: 'Genişlik',
       height: 'Yükseklik',
+      screen: 'Ekran',
+      custom: 'Özel boyut',
+      more: 'Diğer ayarlar',
       keep: 'Oranı koru',
-      dither: 'Dithering',
+      dither: 'Stil',
       threshold: 'Eşik',
       invert: 'Ters çevir',
       format: 'Çıktı',
@@ -75,6 +81,12 @@ const IMAGE_FORMATS = [
   ['u8g2', 'Vertical pages / SSD1306 RAM (.h)'],
   ['micropython', 'MicroPython framebuf (.py)'],
   ['arduino_sketch', 'Complete Arduino sketch (.ino)'],
+]
+
+const SCREENS = [
+  ['128x64', 'SSD1306 OLED · 128 × 64'],
+  ['128x32', 'SSD1306 OLED · 128 × 32'],
+  ['84x48', 'Nokia 5110 · 84 × 48'],
 ]
 
 const DITHERS = [
@@ -118,17 +130,23 @@ function hexToolHtml(page, t) {
 
 function imageToolHtml(page, t) {
   return `<div class="tool" data-tool="image"${page.format ? ` data-format="${page.format}"` : ''}${page.width ? ` data-width="${page.width}"` : ''}${page.height ? ` data-height="${page.height}"` : ''}>
-  <label class="drop" data-role="drop">${t.drop}<input type="file" accept="image/*" data-role="file"></label>
+  <label class="drop" data-role="drop">${t.drop}<input type="file" class="visually-hidden" accept="image/*" data-role="file"></label>
   <div class="controls">
-    <label>${t.width}<input type="number" data-role="width" min="1" max="1024"></label>
-    <label>${t.height}<input type="number" data-role="height" min="1" max="1024"></label>
-    <label class="inline"><input type="checkbox" data-role="keep" checked> ${t.keep}</label>
+    <label>${t.screen}<select data-role="screen">${options([...SCREENS, ['custom', t.custom]])}</select></label>
     <label>${t.dither}<select data-role="dither">${options(DITHERS)}</select></label>
-    <label>${t.threshold}<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
-    <label class="inline"><input type="checkbox" data-role="invert"> ${t.invert}</label>
     <label>${t.format}<select data-role="format">${options(IMAGE_FORMATS)}</select></label>
-    <label>${t.var}<input type="text" data-role="var" value="bitmap" size="12"></label>
+    <label class="inline"><input type="checkbox" data-role="invert"> ${t.invert}</label>
   </div>
+  <details class="more" data-role="more">
+    <summary>${t.more}</summary>
+    <div class="controls">
+      <label>${t.width}<input type="number" data-role="width" min="1" max="1024"></label>
+      <label>${t.height}<input type="number" data-role="height" min="1" max="1024"></label>
+      <label class="inline"><input type="checkbox" data-role="keep" checked> ${t.keep}</label>
+      <label>${t.threshold}<input type="range" data-role="threshold" min="1" max="254" value="128"></label>
+      <label>${t.var}<input type="text" data-role="var" value="bitmap" size="12"></label>
+    </div>
+  </details>
   <div class="tool-grid">
     <div>
       <div class="preview-box"><canvas data-role="preview" aria-label="1-bit preview"></canvas></div>

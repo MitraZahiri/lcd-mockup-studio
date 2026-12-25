@@ -12,6 +12,7 @@ import {
 } from '../display/hexDecoder.js'
 import { generateMonochromeBytes, formatCSource } from '../export/cExport.js'
 import { processDithering } from '../analysis/dithering.js'
+import { fitInside } from './fit.js'
 import { initAnalytics, trackPageView, trackEvent } from '../analytics.js'
 
 export const HANDOFF_KEY = 'lcd_hex_handoff'
@@ -143,12 +144,21 @@ function initImageTool(root) {
   const varName = $(root, '[data-role="var"]')
   const canvas = $(root, '[data-role="preview"]')
   const output = $(root, '[data-role="output"]')
+  const screen = $(root, '[data-role="screen"]')
+  const more = $(root, '[data-role="more"]')
   const status = $(root, '[data-role="status"]')
 
   const defaults = root.dataset
   width.value = defaults.width || 128
   height.value = defaults.height || 64
   format.value = defaults.format || 'adafruit'
+
+  function syncScreen() {
+    const size = `${width.value}x${height.value}`
+    const known = [...screen.options].some((o) => o.value === size)
+    screen.value = known ? size : 'custom'
+  }
+  syncScreen()
 
   let source = null
 
@@ -158,18 +168,22 @@ function initImageTool(root) {
     c.width = 256
     c.height = 128
     const ctx = c.getContext('2d')
-    const g = ctx.createLinearGradient(0, 0, 256, 0)
-    g.addColorStop(0, '#000')
-    g.addColorStop(1, '#fff')
-    ctx.fillStyle = g
+    ctx.fillStyle = '#000'
     ctx.fillRect(0, 0, 256, 128)
     ctx.fillStyle = '#fff'
     ctx.beginPath()
-    ctx.arc(64, 64, 40, 0, Math.PI * 2)
+    ctx.arc(60, 64, 40, 0, Math.PI * 2)
     ctx.fill()
+    ctx.font = 'bold 40px monospace'
+    ctx.fillText('HELLO', 118, 78)
+    // A smile, so it is obvious this is a picture and not a glitch
     ctx.fillStyle = '#000'
-    ctx.font = 'bold 34px monospace'
-    ctx.fillText('HELLO', 120, 76)
+    ctx.fillRect(44, 48, 8, 12)
+    ctx.fillRect(68, 48, 8, 12)
+    ctx.lineWidth = 6
+    ctx.beginPath()
+    ctx.arc(60, 68, 18, 0.15 * Math.PI, 0.85 * Math.PI)
+    ctx.stroke()
     return c
   }
 
@@ -181,9 +195,11 @@ function initImageTool(root) {
     work.width = w
     work.height = h
     const ctx = work.getContext('2d')
-    ctx.fillStyle = '#000'
+    // Empty space must end up as unlit pixels, also when the colors are inverted
+    ctx.fillStyle = invert.checked ? '#fff' : '#000'
     ctx.fillRect(0, 0, w, h)
-    ctx.drawImage(img, 0, 0, w, h)
+    const box = fitInside(img.naturalWidth || img.width, img.naturalHeight || img.height, w, h, keep.checked)
+    ctx.drawImage(img, box.x, box.y, box.width, box.height)
     const data = ctx.getImageData(0, 0, w, h)
 
     const dithered = processDithering(data, {
@@ -220,9 +236,6 @@ function initImageTool(root) {
     const img = new Image()
     img.onload = () => {
       source = img
-      if (keep.checked) {
-        height.value = Math.max(1, Math.round((Number(width.value) || 128) * img.naturalHeight / img.naturalWidth))
-      }
       convert()
       URL.revokeObjectURL(img.src)
       trackEvent('landing_image_convert', { page: location.pathname })
@@ -246,13 +259,22 @@ function initImageTool(root) {
     if (item) loadFile(item.getAsFile())
   })
 
-  width.addEventListener('input', () => {
-    if (source && keep.checked) {
-      height.value = Math.max(1, Math.round((Number(width.value) || 128) * source.naturalHeight / source.naturalWidth))
+  screen.addEventListener('change', () => {
+    if (screen.value === 'custom') {
+      more.open = true
+      width.focus()
+      return
     }
+    [width.value, height.value] = screen.value.split('x')
     convert()
   })
-  for (const el of [height, dither, threshold, invert, format, varName]) {
+  for (const el of [width, height]) {
+    el.addEventListener('input', () => {
+      syncScreen()
+      convert()
+    })
+  }
+  for (const el of [keep, dither, threshold, invert, format, varName]) {
     el.addEventListener('input', convert)
   }
 
