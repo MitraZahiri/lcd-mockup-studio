@@ -19,7 +19,7 @@
 - **C array → image.** Paste an existing `{ 0x00, 0xFF, ... }` array, XBM header or raw hex dump and see it on screen instantly.
 - **Two-way pixel editor.** Draw, erase, fill or draw lines on the preview; the C code updates as you edit, and edits to the code update the canvas.
 - **Proper 1-bit dithering.** Atkinson, Floyd-Steinberg, Bayer and a scanline "wirephoto" engraver, with contrast / threshold / invert sliders.
-- **Display mockups.** Build editable screen layouts (text, frames, battery and signal icons) on SSD1306, ST7920, PCD8544, HD44780 and ST7789 presets, or vectorize a photo of a real screen.
+- **Display mockups.** In the [Studio](https://mitrazahiri.github.io/oled2c/studio/), build editable screen layouts (text, frames, battery and signal icons) on SSD1306, ST7920, PCD8544, HD44780 and ST7789 presets, or vectorize a photo of a real screen.
 - **Exports:** Arduino `.ino`, C `.h`, MicroPython, hex dump, JSON, 1:1 PNG and SVG. Projects can be shared as a single URL.
 
 <div align="center">
@@ -50,10 +50,10 @@
 ## Quick recipes
 
 ### Logo → SSD1306 OLED code
-1. Open the [studio](https://mitrazahiri.github.io/oled2c/) and paste your image (<kbd>Ctrl</kbd>+<kbd>V</kbd>) or click **Upload**.
-2. Pick a dither style: **Atkinson** for logos, **Floyd-Steinberg** for photos.
-3. Click **Export Code**, choose **Adafruit_GFX**, **U8g2** or **MicroPython**.
-4. Copy the array, or download a ready-to-flash `.ino` sketch.
+1. Open [OLED2C](https://mitrazahiri.github.io/oled2c/) and drop or paste (<kbd>Ctrl</kbd>+<kbd>V</kbd>) your image.
+2. Choose your screen and a style: **Threshold** for logos and text, **Atkinson** or **Floyd-Steinberg** for photos.
+3. Choose the output: **Adafruit GFX**, **U8g2**, **MicroPython** or a complete Arduino sketch.
+4. Copy the code or download the file. **Edit pixels** opens the bitmap in the pixel editor.
 
 ```c
 const uint8_t logo[] PROGMEM = {
@@ -64,9 +64,9 @@ u8g2.drawXBMP(0, 0, 128, 64, logo);
 ```
 
 ### Existing C array → editable image
-1. Click **Hex to Image** (<kbd>Ctrl</kbd>+<kbd>H</kbd>).
-2. Paste the array, e.g. `static const unsigned char logo[] = { 0x00, 0xFF, ... };`.
-3. Edit pixels with **Draw / Erase / Fill / Line**; the code updates as you go.
+1. Open the **Code → Image** tab.
+2. Paste the array, e.g. `static const unsigned char logo[] = { 0x00, 0xFF, ... };`. The size is detected for you.
+3. Click **Open in full editor** and edit pixels with **Draw / Erase / Fill / Line**; the code updates as you go.
 4. Download the PNG, or turn it into a full mockup.
 
 ➡️ **[Full feature list, pipeline and keyboard shortcuts](docs/FEATURES.md)**

@@ -37,6 +37,8 @@ Thank you for your interest in contributing to **OLED2C**! We welcome community 
 ## 🛠️ Architecture Overview
 
 - **Zero-Backend Philosophy**: Everything runs 100% client-side in the browser. No server database, and images, code and projects never leave the device. The only analytics is GoatCounter: anonymous visit and button-click counts, without cookies.
+- **`index.html`** and **`src/seo/`**: The home page and the single-purpose pages under `tools/`. Both use the converter markup in `scripts/tool-html.js`.
+- **`studio/`** and **`src/main.js`**: The full editor.
 - **`src/editor/`**: Core canvas rendering, display state management, geometry stencils, and live hardware simulation.
 - **`src/analysis/`**: Computer vision and OCR pipeline for LCD photo vectorization.
 - **`src/export/`**: Microcontroller C headers (Adafruit_GFX, U8g2, XBM), Arduino sketches, MicroPython scripts, SVG, and PNG exporters.
