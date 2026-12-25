@@ -11,6 +11,7 @@ import {
   HEX_SAMPLES,
 } from '../display/hexDecoder.js'
 import { generateMonochromeBytes, formatCSource } from '../export/cExport.js'
+import { imageDataToRgb565, rgb565ToRgba, formatRgb565Source } from '../export/rgb565.js'
 import { processDithering } from '../analysis/dithering.js'
 import { fitInside } from './fit.js'
 import { initAnalytics, trackPageView, trackEvent } from '../analytics.js'
@@ -80,8 +81,17 @@ function initHexTool(root) {
       : (TR ? 'Önizleme için hex baytları veya C dizisi yapıştırın' : 'Paste hex bytes or a C array to preview')
   }
 
+  let switchedToColor = false
+
   function autoDetect() {
     const parsed = parseHexInput(input.value)
+    if (parsed.isWords && !format.value.startsWith('rgb565')) {
+      format.value = 'rgb565_be'
+      switchedToColor = true
+    } else if (!parsed.isWords && switchedToColor && parsed.totalBytes) {
+      format.value = 'adafruit'
+      switchedToColor = false
+    }
     if (parsed.detectedWidth && parsed.detectedHeight) {
       width.value = parsed.detectedWidth
       height.value = parsed.detectedHeight
@@ -99,7 +109,10 @@ function initHexTool(root) {
     clearTimeout(timer)
     timer = setTimeout(autoDetect, 200)
   })
-  format.addEventListener('change', render)
+  format.addEventListener('change', () => {
+    switchedToColor = false
+    render()
+  })
   invert.addEventListener('change', render)
   width.addEventListener('input', () => {
     const parsed = parseHexInput(input.value)
@@ -171,16 +184,18 @@ function initImageTool(root) {
 
   function drawSample() {
     // Built-in demo so the converter shows output before any upload.
+    const color = format.value === 'rgb565'
     const c = document.createElement('canvas')
     c.width = 256
     c.height = 128
     const ctx = c.getContext('2d')
     ctx.fillStyle = '#000'
     ctx.fillRect(0, 0, 256, 128)
-    ctx.fillStyle = '#fff'
+    ctx.fillStyle = color ? '#ffd23f' : '#fff'
     ctx.beginPath()
     ctx.arc(60, 64, 40, 0, Math.PI * 2)
     ctx.fill()
+    ctx.fillStyle = color ? '#4cc9f0' : '#fff'
     ctx.font = 'bold 40px monospace'
     ctx.fillText('HELLO', 118, 78)
     // A smile, so it is obvious this is a picture and not a glitch
@@ -208,7 +223,37 @@ function initImageTool(root) {
     const box = fitInside(img.naturalWidth || img.width, img.naturalHeight || img.height, w, h, keep.checked)
     ctx.drawImage(img, box.x, box.y, box.width, box.height)
     const data = ctx.getImageData(0, 0, w, h)
+    const color = format.value === 'rgb565'
+    for (const el of root.querySelectorAll('[data-mono]')) el.hidden = color
 
+    const { code, preview, byteCount } = color ? toColor(data, w, h) : toMono(data, w, h)
+    output.value = code
+    canvas.width = w
+    canvas.height = h
+    canvas.getContext('2d').putImageData(preview, 0, 0)
+    const zoom = Math.max(1, Math.floor(Math.min(512 / w, 320 / h)))
+    canvas.style.width = `${w * zoom}px`
+    const demo = TR ? ' · örnek resim (yukarıdan kendi resminizi yükleyin)' : ' · demo image (upload yours above)'
+    status.textContent = `${byteCount} ${TR ? 'bayt' : 'bytes'} · ${w} × ${h} px${source ? '' : demo}`
+  }
+
+  const codeOptions = (w, h) => ({
+    width: w,
+    height: h,
+    variableName: varName.value || 'bitmap',
+    projectName: source ? 'Converted image' : 'Demo image',
+  })
+
+  function toColor(data, w, h) {
+    const words = imageDataToRgb565(data, { invert: invert.checked })
+    return {
+      code: formatRgb565Source({ words, ...codeOptions(w, h) }),
+      preview: new ImageData(rgb565ToRgba(words), w, h),
+      byteCount: words.length * 2,
+    }
+  }
+
+  function toMono(data, w, h) {
     const dithered = processDithering(data, {
       algorithm: dither.value,
       threshold: Number(threshold.value),
@@ -218,23 +263,11 @@ function initImageTool(root) {
     mono = dithered.createImageData('#ffffff', '#000000')
 
     const bytes = generateMonochromeBytes(mono, { format: format.value, threshold: 128 })
-    output.value = formatCSource({
-      bitmapBytes: bytes,
-      width: w,
-      height: h,
-      format: format.value,
-      variableName: varName.value || 'bitmap',
-      projectName: source ? 'Converted image' : 'Demo image',
-    })
-
-    const preview = dithered.createImageData(FG, BG)
-    canvas.width = w
-    canvas.height = h
-    canvas.getContext('2d').putImageData(preview, 0, 0)
-    const zoom = Math.max(1, Math.floor(Math.min(512 / w, 320 / h)))
-    canvas.style.width = `${w * zoom}px`
-    const demo = TR ? ' · örnek resim (yukarıdan kendi resminizi yükleyin)' : ' · demo image (upload yours above)'
-    status.textContent = `${bytes.length} ${TR ? 'bayt' : 'bytes'} · ${w} × ${h} px${source ? '' : demo}`
+    return {
+      code: formatCSource({ bitmapBytes: bytes, format: format.value, ...codeOptions(w, h) }),
+      preview: dithered.createImageData(FG, BG),
+      byteCount: bytes.length,
+    }
   }
 
   function loadFile(f) {
@@ -273,6 +306,10 @@ function initImageTool(root) {
       return
     }
     [width.value, height.value] = screen.value.split('x')
+    // Color screens want color code, the others cannot show it
+    const wantsColor = 'color' in screen.selectedOptions[0].dataset
+    if (wantsColor) format.value = 'rgb565'
+    else if (format.value === 'rgb565') format.value = 'adafruit'
     convert()
   })
   for (const el of [width, height]) {
