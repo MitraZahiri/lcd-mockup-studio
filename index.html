@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Shared projects (#p=...) and ?tool= links from before the Studio had its own page -->
+    <script>
+      if (/^#p=/.test(location.hash) || /[?&]tool=/.test(location.search)) {
+        location.replace('./studio/' + location.search + location.hash)
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
